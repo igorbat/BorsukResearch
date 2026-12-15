@@ -1,0 +1,287 @@
+# n d k2 z1 a0 a1 verdict lens chunk stab nodes pruned dedup_skipped sat_calls anomalies seconds [excl=types]
+8 3 1 0 1 0 colorable 0 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k1_t0_1_0.col round=1
+8 2 1 0 1 0 colorable 0 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k1_t0_1_0.col round=1
+8 1 1 0 1 0 colorable 0 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k1_t0_1_0.col round=1
+8 4 1 0 1 0 colorable 0 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k1_t0_1_0.col round=1
+8 0 1 0 1 0 colorable 0 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k1_t0_1_0.col round=1
+8 5 1 0 1 0 colorable 0 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k1_t0_1_0.col round=1
+8 6 1 0 1 0 colorable 0 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d6_k1_t0_1_0.col round=1
+8 5 2 0 2 0 colorable 2 0 0 0 0 0 1 0 1 excl=(1,1,0) forbidden=20 root_cert=certs/n8_d5_k2_t0_2_0.col round=1
+8 7 1 0 1 0 colorable 0 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d7_k1_t0_1_0.col round=1
+8 6 2 0 2 0 colorable 0 0 0 0 0 0 1 0 1 excl=(1,1,0) forbidden=24 root_cert=certs/n8_d6_k2_t0_2_0.col round=1
+8 4 2 0 2 0 colorable 4 0 0 0 0 0 1 0 1 excl=(1,1,0) forbidden=16 root_cert=certs/n8_d4_k2_t0_2_0.col round=1
+8 2 2 0 2 0 colorable 8 0 0 0 0 0 1 0 1 excl=(1,1,0) forbidden=8 root_cert=certs/n8_d2_k2_t0_2_0.col round=1
+8 3 2 0 2 0 colorable 6 0 0 0 0 0 1 0 1 excl=(1,1,0) forbidden=12 root_cert=certs/n8_d3_k2_t0_2_0.col round=1
+8 1 2 0 2 0 colorable 10 0 0 0 0 0 1 0 1 excl=(1,1,0) forbidden=4 root_cert=certs/n8_d1_k2_t0_2_0.col round=1
+8 0 2 0 2 0 colorable 12 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k2_t0_2_0.col round=1
+8 2 2 1 1 0 colorable 12 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k2_t1_1_0.col round=1
+8 1 2 1 1 0 colorable 12 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k2_t1_1_0.col round=1
+8 4 2 1 1 0 colorable 12 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k2_t1_1_0.col round=1
+8 3 2 1 1 0 colorable 12 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k2_t1_1_0.col round=1
+8 5 2 1 1 0 colorable 12 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k2_t1_1_0.col round=1
+8 6 2 1 1 0 colorable 12 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d6_k2_t1_1_0.col round=1
+8 7 2 1 1 0 colorable 12 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d7_k2_t1_1_0.col round=1
+8 7 4 0 0 1 colorable 14 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d7_k4_t0_0_1.col round=1
+8 6 4 0 0 1 colorable 13 0 0 0 0 0 1 0 1 excl=(2,2,0) forbidden=60 root_cert=certs/n8_d6_k4_t0_0_1.col round=1
+8 5 4 0 0 1 colorable 22 0 0 0 0 0 1 0 1 excl=(2,2,0) forbidden=80 root_cert=certs/n8_d5_k4_t0_0_1.col round=1
+8 1 3 1 2 0 colorable 35 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k3_t1_2_0.col round=1
+8 2 3 1 2 0 colorable 35 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k3_t1_2_0.col round=1
+8 3 3 1 2 0 colorable 35 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k3_t1_2_0.col round=1
+8 5 3 1 2 0 colorable 35 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k3_t1_2_0.col round=1
+8 4 3 1 2 0 colorable 35 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k3_t1_2_0.col round=1
+8 6 3 1 2 0 colorable 35 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d6_k3_t1_2_0.col round=1
+8 0 3 0 3 0 colorable 36 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k3_t0_3_0.col round=1
+8 3 3 0 3 0 colorable 36 0 0 0 0 0 1 0 1 excl=(1,2,0) forbidden=18 root_cert=certs/n8_d3_k3_t0_3_0.col round=1
+8 2 3 0 3 0 colorable 36 0 0 0 0 0 1 0 1 excl=(1,2,0) forbidden=12 root_cert=certs/n8_d2_k3_t0_3_0.col round=1
+8 1 3 0 3 0 colorable 36 0 0 0 0 0 1 0 1 excl=(1,2,0) forbidden=6 root_cert=certs/n8_d1_k3_t0_3_0.col round=1
+8 4 3 0 3 0 colorable 36 0 0 0 0 0 1 0 1 excl=(1,2,0) forbidden=24 root_cert=certs/n8_d4_k3_t0_3_0.col round=1
+8 3 4 0 4 0 colorable 38 0 0 0 0 0 1 0 1 excl=(2,2,0)+(0,0,1)+(1,3,0) forbidden=136 root_cert=certs/n8_d3_k4_t0_4_0.col round=1
+8 5 3 0 3 0 colorable 36 0 0 0 0 0 1 0 1 excl=(1,2,0) forbidden=30 root_cert=certs/n8_d5_k3_t0_3_0.col round=1
+8 4 4 0 0 1 colorable 36 0 0 0 0 0 1 0 1 excl=(2,2,0) forbidden=72 root_cert=certs/n8_d4_k4_t0_0_1.col round=1
+8 4 4 0 4 0 colorable 38 0 0 0 0 0 1 0 1 excl=(2,2,0)+(0,0,1)+(1,3,0) forbidden=180 root_cert=certs/n8_d4_k4_t0_4_0.col round=1
+8 5 4 1 3 0 colorable 39 0 0 0 0 0 1 0 1 excl=(2,2,0)+(0,0,1) forbidden=99 root_cert=certs/n8_d5_k4_t1_3_0.col round=1
+8 2 4 0 4 0 colorable 44 0 0 0 0 0 1 0 1 excl=(2,2,0)+(0,0,1)+(1,3,0) forbidden=92 root_cert=certs/n8_d2_k4_t0_4_0.col round=1
+8 3 4 0 0 1 colorable 50 0 0 0 0 0 1 0 1 excl=(2,2,0) forbidden=48 root_cert=certs/n8_d3_k4_t0_0_1.col round=1
+8 0 4 0 0 1 colorable 42 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k4_t0_0_1.col round=1
+8 1 4 0 4 0 colorable 56 0 0 0 0 0 1 0 1 excl=(0,0,1)+(1,3,0) forbidden=48 root_cert=certs/n8_d1_k4_t0_4_0.col round=1
+8 4 4 1 3 0 colorable 57 0 0 0 0 0 1 0 1 excl=(2,2,0)+(0,0,1) forbidden=75 root_cert=certs/n8_d4_k4_t1_3_0.col round=1
+8 6 4 2 2 0 colorable 65 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d6_k4_t2_2_0.col round=1
+8 0 4 0 4 0 colorable 74 0 0 0 0 0 1 0 1 excl=(0,0,1) forbidden=4 root_cert=certs/n8_d0_k4_t0_4_0.col round=1
+8 1 4 1 3 0 colorable 75 0 0 0 0 0 1 0 1 excl=(0,0,1) forbidden=3 root_cert=certs/n8_d1_k4_t1_3_0.col round=1
+8 0 5 0 1 1 colorable 100 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k5_t0_1_1.col round=1
+8 6 5 0 1 1 colorable 102 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d6_k5_t0_1_1.col round=1
+8 6 6 1 1 1 colorable 109 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d6_k6_t1_1_1.col round=1
+8 0 6 0 6 0 colorable 130 0 0 0 0 0 1 0 1 excl=(0,2,1) forbidden=120 root_cert=certs/n8_d0_k6_t0_6_0.col round=1
+8 6 8 0 0 2 colorable 111 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d6_k8_t0_0_2.col round=1
+8 1 5 0 1 1 colorable 132 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k5_t0_1_1.col round=1
+8 1 6 0 6 0 colorable 150 0 0 0 0 0 1 0 1 excl=(1,1,1)+(0,2,1)+(1,5,0) forbidden=192 root_cert=certs/n8_d1_k6_t0_6_0.col round=1
+8 1 6 1 5 0 colorable 150 0 0 0 0 0 1 0 1 excl=(1,1,1)+(0,2,1) forbidden=100 root_cert=certs/n8_d1_k6_t1_5_0.col round=1
+8 1 6 1 1 1 colorable 139 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k6_t1_1_1.col round=1
+8 0 6 0 2 1 colorable 138 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k6_t0_2_1.col round=1
+8 2 6 2 4 0 colorable 169 0 0 0 0 0 1 0 1 excl=(1,1,1)+(0,2,1) forbidden=76 root_cert=certs/n8_d2_k6_t2_4_0.col round=1
+8 1 6 0 2 1 colorable 162 0 0 0 0 0 1 0 1 excl=(1,1,1) forbidden=20 root_cert=certs/n8_d1_k6_t0_2_1.col round=1
+8 5 6 3 3 0 colorable 166 0 0 0 0 0 1 0 1 excl=(1,1,1) forbidden=42 root_cert=certs/n8_d5_k6_t3_3_0.col round=1
+8 5 6 0 2 1 colorable 168 0 0 0 0 0 1 0 1 excl=(1,1,1)+(3,3,0) forbidden=140 root_cert=certs/n8_d5_k6_t0_2_1.col round=1
+8 2 5 0 1 1 colorable 170 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k5_t0_1_1.col round=1
+8 2 6 1 1 1 colorable 175 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k6_t1_1_1.col round=1
+8 2 6 1 5 0 colorable 175 0 0 0 0 0 1 0 1 excl=(1,1,1)+(0,2,1)+(2,4,0) forbidden=155 root_cert=certs/n8_d2_k6_t1_5_0.col round=1
+8 4 6 0 2 1 colorable 172 0 0 0 0 0 1 0 1 excl=(1,1,1)+(3,3,0)+(2,4,0) forbidden=176 root_cert=certs/n8_d4_k6_t0_2_1.col round=1
+8 5 5 2 3 0 colorable 175 0 0 0 0 0 1 0 1 excl=(0,1,1) forbidden=6 root_cert=certs/n8_d5_k5_t2_3_0.col round=1
+8 5 5 0 1 1 colorable 180 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k5_t0_1_1.col round=1
+8 0 5 0 5 0 colorable 185 0 0 0 0 0 1 0 1 excl=(0,1,1) forbidden=20 root_cert=certs/n8_d0_k5_t0_5_0.col round=1
+8 1 5 1 4 0 colorable 188 0 0 0 0 0 1 0 1 excl=(0,1,1) forbidden=12 root_cert=certs/n8_d1_k5_t1_4_0.col round=1
+8 2 5 2 3 0 colorable 184 0 0 0 0 0 1 0 1 excl=(0,1,1) forbidden=6 root_cert=certs/n8_d2_k5_t2_3_0.col round=1
+8 3 6 3 3 0 colorable 188 0 0 0 0 0 1 0 1 excl=(1,1,1) forbidden=36 root_cert=certs/n8_d3_k6_t3_3_0.col round=1
+8 3 6 1 5 0 colorable 190 0 0 0 0 0 1 0 1 excl=(1,1,1)+(3,3,0)+(0,2,1)+(2,4,0) forbidden=230 root_cert=certs/n8_d3_k6_t1_5_0.col round=1
+8 3 6 2 4 0 colorable 191 0 0 0 0 0 1 0 1 excl=(1,1,1)+(3,3,0)+(0,2,1) forbidden=116 root_cert=certs/n8_d3_k6_t2_4_0.col round=1
+8 4 6 2 4 0 colorable 191 0 0 0 0 0 1 0 1 excl=(1,1,1)+(3,3,0) forbidden=152 root_cert=certs/n8_d4_k6_t2_4_0.col round=1
+8 4 6 3 3 0 colorable 198 0 0 0 0 0 1 0 1 excl=(1,1,1) forbidden=39 root_cert=certs/n8_d4_k6_t3_3_0.col round=1
+8 3 5 0 1 1 colorable 200 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k5_t0_1_1.col round=1
+8 2 6 0 2 1 colorable 202 0 0 0 0 0 1 0 1 excl=(1,1,1) forbidden=36 root_cert=certs/n8_d2_k6_t0_2_1.col round=1
+8 1 5 0 5 0 colorable 205 0 0 0 0 0 1 0 1 excl=(0,1,1)+(1,4,0) forbidden=70 root_cert=certs/n8_d1_k5_t0_5_0.col round=1
+8 5 6 1 1 1 colorable 205 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k6_t1_1_1.col round=1
+8 2 6 0 6 0 colorable 200 0 0 0 0 0 1 0 2 excl=(1,1,1)+(0,2,1)+(2,4,0)+(1,5,0) forbidden=264 root_cert=certs/n8_d2_k6_t0_6_0.col round=1
+8 4 5 2 3 0 colorable 206 0 0 0 0 0 1 0 1 excl=(0,1,1) forbidden=6 root_cert=certs/n8_d4_k5_t2_3_0.col round=1
+8 4 5 0 1 1 colorable 208 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k5_t0_1_1.col round=1
+8 3 5 2 3 0 colorable 209 0 0 0 0 0 1 0 1 excl=(0,1,1) forbidden=6 root_cert=certs/n8_d3_k5_t2_3_0.col round=1
+8 3 6 1 1 1 colorable 215 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k6_t1_1_1.col round=1
+8 2 5 1 4 0 colorable 216 0 0 0 0 0 1 0 1 excl=(0,1,1)+(2,3,0) forbidden=44 root_cert=certs/n8_d2_k5_t1_4_0.col round=1
+8 3 6 0 2 1 colorable 216 0 0 0 0 0 1 0 1 excl=(1,1,1)+(3,3,0) forbidden=88 root_cert=certs/n8_d3_k6_t0_2_1.col round=1
+8 3 5 1 4 0 colorable 232 0 0 0 0 0 1 0 1 excl=(0,1,1)+(2,3,0) forbidden=68 root_cert=certs/n8_d3_k5_t1_4_0.col round=1
+8 4 6 1 1 1 colorable 233 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k6_t1_1_1.col round=1
+8 4 5 1 4 0 colorable 236 0 0 0 0 0 1 0 1 excl=(0,1,1)+(2,3,0) forbidden=84 root_cert=certs/n8_d4_k5_t1_4_0.col round=1
+8 2 5 0 5 0 colorable 245 0 0 0 0 0 1 0 1 excl=(0,1,1)+(2,3,0)+(1,4,0) forbidden=120 root_cert=certs/n8_d2_k5_t0_5_0.col round=1
+8 3 5 0 5 0 colorable 305 0 0 0 0 0 1 0 1 excl=(0,1,1)+(2,3,0)+(1,4,0) forbidden=170 root_cert=certs/n8_d3_k5_t0_5_0.col round=1
+8 0 8 0 8 0 colorable 302 0 0 0 0 0 1 0 2 excl=(0,0,2)+(0,4,1) forbidden=308 root_cert=certs/n8_d0_k8_t0_8_0.col round=1
+8 1 8 1 7 0 colorable 337 0 0 0 0 0 1 0 6 excl=(0,0,2)+(1,3,1)+(0,4,1) forbidden=406 root_cert=certs/n8_d1_k8_t1_7_0.col round=1
+8 1 7 1 2 1 colorable 389 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k7_t1_2_1.col round=1
+8 0 7 0 3 1 colorable 390 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k7_t0_3_1.col round=1
+8 1 8 0 4 1 colorable 402 0 0 0 0 0 1 0 1 excl=(0,0,2)+(1,3,1) forbidden=212 root_cert=certs/n8_d1_k8_t0_4_1.col round=1
+8 5 7 1 2 1 colorable 405 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k7_t1_2_1.col round=1
+8 0 7 0 7 0 colorable 448 0 0 0 0 0 1 0 1 excl=(0,3,1) forbidden=245 root_cert=certs/n8_d0_k7_t0_7_0.col round=1
+8 1 7 0 3 1 colorable 449 0 0 0 0 0 1 0 1 excl=(1,2,1) forbidden=66 root_cert=certs/n8_d1_k7_t0_3_1.col round=1
+8 5 10 1 1 2 colorable 460 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k10_t1_1_2.col round=1
+8 5 12 0 0 3 colorable 462 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k12_t0_0_3.col round=1
+8 1 7 1 6 0 colorable 476 0 0 0 0 0 1 0 1 excl=(1,2,1)+(0,3,1) forbidden=210 root_cert=certs/n8_d1_k7_t1_6_0.col round=1
+8 2 7 1 2 1 colorable 476 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k7_t1_2_1.col round=1
+8 4 7 3 4 0 colorable 477 0 0 0 0 0 1 0 1 excl=(1,2,1) forbidden=60 root_cert=certs/n8_d4_k7_t3_4_0.col round=1
+8 3 7 3 4 0 colorable 478 0 0 0 0 0 1 0 1 excl=(1,2,1) forbidden=72 root_cert=certs/n8_d3_k7_t3_4_0.col round=1
+8 2 7 0 3 1 colorable 525 0 0 0 0 0 1 0 1 excl=(1,2,1)+(2,5,0) forbidden=120 root_cert=certs/n8_d2_k7_t0_3_1.col round=1
+8 4 7 1 2 1 colorable 537 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k7_t1_2_1.col round=1
+8 2 7 2 5 0 colorable 544 0 0 0 0 0 1 0 1 excl=(1,2,1) forbidden=100 root_cert=certs/n8_d2_k7_t2_5_0.col round=1
+8 3 7 1 2 1 colorable 544 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k7_t1_2_1.col round=1
+8 5 9 0 1 2 colorable 544 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d5_k9_t0_1_2.col round=1
+8 1 7 0 7 0 colorable 602 0 0 0 0 0 1 0 1 excl=(1,2,1)+(0,3,1)+(1,6,0) forbidden=364 root_cert=certs/n8_d1_k7_t0_7_0.col round=1
+8 3 7 2 5 0 colorable 607 0 0 0 0 0 1 0 1 excl=(1,2,1)+(3,4,0) forbidden=150 root_cert=certs/n8_d3_k7_t2_5_0.col round=1
+8 2 7 1 6 0 colorable 609 0 0 0 0 0 1 0 1 excl=(1,2,1)+(2,5,0)+(0,3,1) forbidden=264 root_cert=certs/n8_d2_k7_t1_6_0.col round=1
+8 3 7 0 3 1 colorable 616 0 0 0 0 0 1 0 1 excl=(1,2,1)+(3,4,0)+(2,5,0) forbidden=152 root_cert=certs/n8_d3_k7_t0_3_1.col round=1
+8 0 10 0 6 1 colorable 644 0 0 0 0 0 1 0 28 excl=(0,2,2) forbidden=360 root_cert=certs/n8_d0_k10_t0_6_1.col round=1
+8 4 7 0 3 1 colorable 654 0 0 0 0 0 1 0 1 excl=(1,2,1)+(3,4,0) forbidden=128 root_cert=certs/n8_d4_k7_t0_3_1.col round=1
+8 0 9 0 1 2 colorable 671 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k9_t0_1_2.col round=1
+8 0 10 0 2 2 colorable 666 0 0 0 0 0 1 0 19 excl=none forbidden=0 root_cert=certs/n8_d0_k10_t0_2_2.col round=1
+8 1 10 0 2 2 colorable 760 0 0 0 0 0 1 0 1 excl=(1,1,2) forbidden=90 root_cert=certs/n8_d1_k10_t0_2_2.col round=1
+8 1 10 1 1 2 colorable 676 0 0 0 0 0 1 0 6 excl=none forbidden=0 root_cert=certs/n8_d1_k10_t1_1_2.col round=1
+8 4 10 3 3 1 colorable 791 0 0 0 0 0 1 0 1 excl=(1,1,2) forbidden=87 root_cert=certs/n8_d4_k10_t3_3_1.col round=1
+8 1 10 0 6 1 colorable 799 0 0 0 0 0 1 0 4 excl=(1,1,2)+(0,2,2)+(1,5,1) forbidden=504 root_cert=certs/n8_d1_k10_t0_6_1.col round=1
+8 4 10 0 2 2 colorable 826 0 0 0 0 0 1 0 2 excl=(1,1,2)+(3,3,1) forbidden=224 root_cert=certs/n8_d4_k10_t0_2_2.col round=1
+8 2 10 1 1 2 colorable 828 0 0 0 0 0 1 0 22 excl=none forbidden=0 root_cert=certs/n8_d2_k10_t1_1_2.col round=1
+8 2 10 2 4 1 colorable 855 0 0 0 0 0 1 0 3 excl=(1,1,2)+(0,2,2) forbidden=218 root_cert=certs/n8_d2_k10_t2_4_1.col round=1
+8 3 10 3 3 1 colorable 859 0 0 0 0 0 1 0 5 excl=(1,1,2) forbidden=108 root_cert=certs/n8_d3_k10_t3_3_1.col round=1
+8 4 10 1 1 2 colorable 875 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k10_t1_1_2.col round=1
+8 1 9 0 1 2 colorable 896 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k9_t0_1_2.col round=1
+8 3 10 2 4 1 colorable 929 0 0 0 0 0 1 0 8 excl=(1,1,2)+(3,3,1)+(0,2,2) forbidden=314 root_cert=certs/n8_d3_k10_t2_4_1.col round=1
+8 2 10 0 2 2 colorable 932 0 0 0 0 0 1 0 3 excl=(1,1,2) forbidden=136 root_cert=certs/n8_d2_k10_t0_2_2.col round=1
+8 3 10 0 2 2 colorable 956 0 0 0 0 0 1 0 8 excl=(1,1,2)+(3,3,1) forbidden=282 root_cert=certs/n8_d3_k10_t0_2_2.col round=1
+8 3 10 1 1 2 colorable 964 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k10_t1_1_2.col round=1
+8 0 9 0 5 1 colorable 1060 0 0 0 0 0 1 0 1 excl=(0,1,2) forbidden=80 root_cert=certs/n8_d0_k9_t0_5_1.col round=1
+8 4 9 2 3 1 colorable 1080 0 0 0 0 0 1 0 1 excl=(0,1,2) forbidden=12 root_cert=certs/n8_d4_k9_t2_3_1.col round=1
+8 4 9 0 1 2 colorable 1087 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k9_t0_1_2.col round=1
+8 2 9 2 3 1 colorable 1131 0 0 0 0 0 1 0 1 excl=(0,1,2) forbidden=24 root_cert=certs/n8_d2_k9_t2_3_1.col round=1
+8 1 9 1 4 1 colorable 1139 0 0 0 0 0 1 0 1 excl=(0,1,2) forbidden=46 root_cert=certs/n8_d1_k9_t1_4_1.col round=1
+8 2 9 0 1 2 colorable 1147 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k9_t0_1_2.col round=1
+8 4 12 2 2 2 colorable 1161 0 0 0 0 0 1 0 15 excl=(0,0,3) forbidden=4 root_cert=certs/n8_d4_k12_t2_2_2.col round=1
+8 4 12 0 0 3 colorable 1165 0 0 0 0 0 1 0 16 excl=none forbidden=0 root_cert=certs/n8_d4_k12_t0_0_3.col round=1
+8 4 14 1 1 3 colorable 1229 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k14_t1_1_3.col round=1
+8 4 16 0 0 4 colorable 1231 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k16_t0_0_4.col round=1
+8 2 10 1 5 1 colorable 912 0 0 0 0 0 1 0 68 excl=(1,1,2)+(0,2,2)+(2,4,1) forbidden=420 root_cert=certs/n8_d2_k10_t1_5_1.col round=1
+8 3 9 2 3 1 colorable 1243 0 0 0 0 0 1 0 1 excl=(0,1,2) forbidden=18 root_cert=certs/n8_d3_k9_t2_3_1.col round=1
+8 1 9 0 5 1 colorable 1254 0 0 0 0 0 1 0 1 excl=(0,1,2)+(1,4,1) forbidden=270 root_cert=certs/n8_d1_k9_t0_5_1.col round=1
+8 3 9 0 1 2 colorable 1257 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k9_t0_1_2.col round=1
+8 2 9 1 4 1 colorable 1328 0 0 0 0 0 1 0 1 excl=(0,1,2)+(2,3,1) forbidden=194 root_cert=certs/n8_d2_k9_t1_4_1.col round=1
+8 3 9 1 4 1 colorable 1414 0 0 0 0 0 1 0 1 excl=(0,1,2)+(2,3,1) forbidden=254 root_cert=certs/n8_d3_k9_t1_4_1.col round=1
+8 4 11 1 2 2 colorable 1499 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k11_t1_2_2.col round=1
+8 2 9 0 5 1 colorable 1589 0 0 0 0 0 1 0 1 excl=(0,1,2)+(2,3,1)+(1,4,1) forbidden=420 root_cert=certs/n8_d2_k9_t0_5_1.col round=1
+8 0 14 0 6 2 colorable 1590 0 0 0 0 0 1 0 14 excl=(0,2,3) forbidden=560 root_cert=certs/n8_d0_k14_t0_6_2.col round=1
+8 4 13 0 1 3 colorable 1662 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d4_k13_t0_1_3.col round=1
+8 0 11 0 3 2 colorable 1721 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k11_t0_3_2.col round=1
+8 1 11 1 2 2 colorable 1740 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k11_t1_2_2.col round=1
+8 0 11 0 7 1 colorable 1894 0 0 0 0 0 1 0 1 excl=(0,3,2) forbidden=560 root_cert=certs/n8_d0_k11_t0_7_1.col round=1
+8 3 11 3 4 1 colorable 1917 0 0 0 0 0 1 0 1 excl=(1,2,2) forbidden=162 root_cert=certs/n8_d3_k11_t3_4_1.col round=1
+8 1 11 0 3 2 colorable 1927 0 0 0 0 0 1 0 1 excl=(1,2,2) forbidden=250 root_cert=certs/n8_d1_k11_t0_3_2.col round=1
+8 2 11 1 2 2 colorable 2026 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k11_t1_2_2.col round=1
+8 3 11 1 2 2 colorable 2067 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k11_t1_2_2.col round=1
+8 1 11 1 6 1 colorable 2085 0 0 0 0 0 1 0 1 excl=(1,2,2)+(0,3,2) forbidden=540 root_cert=certs/n8_d1_k11_t1_6_1.col round=1
+8 2 11 2 5 1 colorable 2171 0 0 0 0 0 1 0 1 excl=(1,2,2)+(0,3,2) forbidden=360 root_cert=certs/n8_d2_k11_t2_5_1.col round=1
+8 3 16 2 2 3 colorable 2187 0 0 0 0 0 1 0 2 excl=(0,0,4) forbidden=5 root_cert=certs/n8_d3_k16_t2_2_3.col round=1
+8 3 16 0 0 4 colorable 2192 0 0 0 0 0 1 0 2 excl=none forbidden=0 root_cert=certs/n8_d3_k16_t0_0_4.col round=1
+8 2 11 0 3 2 colorable 2236 0 0 0 0 0 1 0 1 excl=(1,2,2) forbidden=288 root_cert=certs/n8_d2_k11_t0_3_2.col round=1
+8 3 18 1 1 4 colorable 2252 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k18_t1_1_4.col round=1
+8 3 20 0 0 5 colorable 2254 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k20_t0_0_5.col round=1
+8 0 13 0 1 3 colorable 2257 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k13_t0_1_3.col round=1
+8 3 11 0 3 2 colorable 2266 0 0 0 0 0 1 0 1 excl=(1,2,2)+(3,4,1) forbidden=220 root_cert=certs/n8_d3_k11_t0_3_2.col round=1
+8 2 18 0 2 4 colorable 2812 0 0 0 0 0 1 0 4 excl=(1,1,4) forbidden=120 root_cert=certs/n8_d2_k18_t0_2_4.col round=1
+8 0 20 0 0 5 colorable 2813 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k20_t0_0_5.col round=1
+8 1 13 0 1 3 colorable 2819 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k13_t0_1_3.col round=1
+8 2 18 1 1 4 colorable 2841 0 0 0 0 0 1 0 24 excl=none forbidden=0 root_cert=certs/n8_d2_k18_t1_1_4.col round=1
+8 3 13 2 3 2 colorable 2899 0 0 0 0 0 1 0 1 excl=(0,1,3) forbidden=20 root_cert=certs/n8_d3_k13_t2_3_2.col round=1
+8 3 13 0 1 3 colorable 2919 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k13_t0_1_3.col round=1
+8 0 13 0 5 2 colorable 2959 0 0 0 0 0 1 0 1 excl=(0,1,3) forbidden=220 root_cert=certs/n8_d0_k13_t0_5_2.col round=1
+8 2 20 2 2 4 colorable 2967 0 0 0 0 0 1 0 1 excl=(0,0,5) forbidden=6 root_cert=certs/n8_d2_k20_t2_2_4.col round=1
+8 2 20 0 0 5 colorable 2973 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k20_t0_0_5.col round=1
+8 0 20 0 4 4 colorable 2990 0 0 0 0 0 1 0 1 excl=(0,0,5) forbidden=56 root_cert=certs/n8_d0_k20_t0_4_4.col round=1
+8 2 22 1 1 5 colorable 3021 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k22_t1_1_5.col round=1
+8 2 24 0 0 6 colorable 3023 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k24_t0_0_6.col round=1
+8 1 20 0 0 5 colorable 3024 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k20_t0_0_5.col round=1
+8 2 13 0 1 3 colorable 3059 0 0 0 0 0 1 0 1 excl=(2,3,2) forbidden=200 root_cert=certs/n8_d2_k13_t0_1_3.col round=1
+8 1 20 1 3 4 colorable 3118 0 0 0 0 0 1 0 1 excl=(0,0,5) forbidden=21 root_cert=certs/n8_d1_k20_t1_3_4.col round=1
+8 1 22 0 2 5 colorable 3172 0 0 0 0 0 1 0 1 excl=(1,1,5) forbidden=84 root_cert=certs/n8_d1_k22_t0_2_5.col round=1
+8 0 24 0 0 6 colorable 3205 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k24_t0_0_6.col round=1
+8 0 22 0 2 5 colorable 3209 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k22_t0_2_5.col round=1
+8 1 22 1 1 5 colorable 3234 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k22_t1_1_5.col round=1
+8 2 13 2 3 2 colorable 3247 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k13_t2_3_2.col round=1
+8 1 24 0 0 6 colorable 3248 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k24_t0_0_6.col round=1
+8 1 13 1 4 2 colorable 3262 0 0 0 0 0 1 0 1 excl=(0,1,3) forbidden=112 root_cert=certs/n8_d1_k13_t1_4_2.col round=1
+8 0 26 0 2 6 colorable 3270 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k26_t0_2_6.col round=1
+8 1 26 1 1 6 colorable 3276 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k26_t1_1_6.col round=1
+8 0 28 0 0 7 colorable 3277 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k28_t0_0_7.col round=1
+8 1 28 0 0 7 colorable 3278 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k28_t0_0_7.col round=1
+8 0 32 0 0 8 colorable 3279 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k32_t0_0_8.col round=1
+8 3 15 1 2 3 colorable 3317 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k15_t1_2_3.col round=1
+8 3 17 0 1 4 colorable 3456 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d3_k17_t0_1_4.col round=1
+8 1 13 0 5 2 colorable 3467 0 0 0 0 0 1 0 1 excl=(0,1,3)+(1,4,2) forbidden=350 root_cert=certs/n8_d1_k13_t0_5_2.col round=1
+8 2 13 1 4 2 colorable 3506 0 0 0 0 0 1 0 1 excl=(2,3,2)+(0,1,3) forbidden=300 root_cert=certs/n8_d2_k13_t1_4_2.col round=1
+8 0 15 0 3 3 colorable 4057 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k15_t0_3_3.col round=1
+8 1 15 1 2 3 colorable 4105 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k15_t1_2_3.col round=1
+8 2 15 1 2 3 colorable 4211 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k15_t1_2_3.col round=1
+8 1 15 0 3 3 colorable 4260 0 0 0 0 0 1 0 1 excl=(1,2,3) forbidden=402 root_cert=certs/n8_d1_k15_t0_3_3.col round=1
+8 2 15 0 3 3 colorable 4302 0 0 0 0 0 1 0 1 excl=(1,2,3) forbidden=240 root_cert=certs/n8_d2_k15_t0_3_3.col round=1
+8 0 17 0 1 4 colorable 4455 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k17_t0_1_4.col round=1
+8 2 17 2 3 3 colorable 4860 0 0 0 0 0 1 0 1 excl=(0,1,4) forbidden=30 root_cert=certs/n8_d2_k17_t2_3_3.col round=1
+8 2 17 0 1 4 colorable 4890 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k17_t0_1_4.col round=1
+8 0 17 0 5 3 colorable 4932 0 0 0 0 0 1 0 1 excl=(0,1,4) forbidden=280 root_cert=certs/n8_d0_k17_t0_5_3.col round=1
+8 1 17 0 1 4 colorable 4994 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k17_t0_1_4.col round=1
+8 2 19 1 2 4 colorable 5175 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k19_t1_2_4.col round=1
+8 2 21 0 1 5 colorable 5254 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d2_k21_t0_1_5.col round=1
+8 1 17 1 4 3 colorable 5273 0 0 0 0 0 1 0 1 excl=(0,1,4) forbidden=105 root_cert=certs/n8_d1_k17_t1_4_3.col round=1
+8 1 19 0 3 4 colorable 5784 0 0 0 0 0 1 0 1 excl=(1,2,4) forbidden=210 root_cert=certs/n8_d1_k19_t0_3_4.col round=1
+8 0 19 0 3 4 colorable 5845 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k19_t0_3_4.col round=1
+8 1 19 1 2 4 colorable 5845 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k19_t1_2_4.col round=1
+8 0 21 0 1 5 colorable 6014 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k21_t0_1_5.col round=1
+8 1 21 0 1 5 colorable 6074 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k21_t0_1_5.col round=1
+8 1 23 1 2 5 colorable 6269 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k23_t1_2_5.col round=1
+8 1 25 0 1 6 colorable 6288 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d1_k25_t0_1_6.col round=1
+8 0 23 0 3 5 colorable 6430 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k23_t0_3_5.col round=1
+8 0 25 0 1 6 colorable 6497 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k25_t0_1_6.col round=1
+8 0 29 0 1 7 colorable 6558 0 0 0 0 0 1 0 1 excl=none forbidden=0 root_cert=certs/n8_d0_k29_t0_1_7.col round=1
+8 1 18 1 1 4 colorable 2842 0 0 0 0 0 1 0 121 excl=none forbidden=0 root_cert=certs/n8_d1_k18_t1_1_4.col round=1
+8 0 18 0 2 4 colorable 2805 0 0 0 0 0 1 0 172 excl=none forbidden=0 root_cert=certs/n8_d0_k18_t0_2_4.col round=1
+8 1 18 0 2 4 colorable 2797 0 0 0 0 0 1 0 278 excl=(1,1,4) forbidden=210 root_cert=certs/n8_d1_k18_t0_2_4.col round=1
+8 1 10 1 5 1 colorable 764 0 0 0 0 0 1 0 368 excl=(1,1,2)+(0,2,2) forbidden=300 root_cert=certs/n8_d1_k10_t1_5_1.col round=2
+8 0 12 0 0 3 colorable 944 0 0 0 0 0 1 0 605 excl=none forbidden=0 root_cert=certs/n8_d0_k12_t0_0_3.col round=2
+8 0 14 0 2 3 colorable 1739 0 0 0 0 0 1 0 135 excl=none forbidden=0 root_cert=certs/n8_d0_k14_t0_2_3.col round=2
+8 1 14 0 2 3 colorable 1858 0 0 0 0 0 1 0 232 excl=(1,1,3) forbidden=200 root_cert=certs/n8_d1_k14_t0_2_3.col round=2
+8 2 14 1 1 3 colorable 1986 0 0 0 0 0 1 0 485 excl=none forbidden=0 root_cert=certs/n8_d2_k14_t1_1_3.col round=2
+8 2 14 2 4 2 colorable 2025 0 0 0 0 0 1 0 263 excl=(1,1,3)+(0,2,3) forbidden=292 root_cert=certs/n8_d2_k14_t2_4_2.col round=2
+8 2 14 0 2 3 colorable 2081 0 0 0 0 0 1 0 995 excl=(1,1,3) forbidden=228 root_cert=certs/n8_d2_k14_t0_2_3.col round=2
+8 0 8 0 0 2 colorable 276 138 2880 6 5 133 15 0 130 excl=none forbidden=0
+8 0 8 0 4 1 colorable 456 233 144 15 14 206 25 0 133 excl=(0,0,2) forbidden=13
+8 1 4 0 0 1 colorable 58 58 2880 5 4 54 12 0 22 excl=none forbidden=0
+8 2 4 2 2 0 colorable 77 77 192 9 7 69 16 0 1 excl=none forbidden=0
+8 2 4 0 0 1 colorable 79 79 1920 5 4 55 12 0 6 excl=(2,2,0) forbidden=20
+8 2 4 1 3 0 colorable 102 102 72 20 18 106 29 0 121 excl=(2,2,0)+(0,0,1) forbidden=27
+8 3 4 2 2 0 colorable 89 89 96 24 20 116 33 0 3 excl=none forbidden=0
+8 3 4 1 3 0 colorable 120 120 96 20 18 104 29 0 83 excl=(2,2,0)+(0,0,1) forbidden=51
+8 3 8 2 2 1 colorable 558 380 32 8355 8244 6644 8475 0 446 excl=none forbidden=0
+8 3 8 0 0 2 colorable 576 392 1152 270 253 1472 296 0 194 excl=(2,2,1) forbidden=180
+8 3 8 1 3 1 colorable 751 544 48 13998 13743 12860 14243 0 1075 excl=(2,2,1)+(0,0,2) forbidden=235
+8 3 8 3 5 0 colorable 777 430 720 4 3 147 14 0 252 excl=(2,2,1)+(0,0,2)+(1,3,1) forbidden=400
+8 3 8 0 4 1 colorable 1028 690 1152 431 417 1682 455 0 416 excl=(2,2,1)+(0,0,2)+(1,3,1)+(3,5,0) forbidden=498
+8 4 4 2 2 0 colorable 91 91 128 50 44 140 60 0 1 excl=none forbidden=0
+8 5 4 2 2 0 colorable 83 83 384 21 17 110 30 0 1 excl=none forbidden=0
+8 1 8 0 0 2 colorable 373 225 960 52 49 425 63 0 141 excl=none forbidden=0
+8 1 8 1 3 1 colorable 477 219 36 91 89 209 102 0 263 excl=(0,0,2) forbidden=9
+8 2 8 2 2 1 colorable 478 236 48 497 483 936 520 0 278 excl=none forbidden=0
+8 2 8 0 0 2 colorable 496 390 768 143 137 948 158 0 331 excl=(2,2,1) forbidden=96
+8 2 8 1 3 1 colorable 629 415 24 5578 5491 4706 5675 0 753 excl=(2,2,1)+(0,0,2) forbidden=124
+8 2 8 0 4 1 colorable 822 583 192 79 76 317 92 0 492 excl=(2,2,1)+(0,0,2)+(1,3,1) forbidden=387
+8 2 8 2 6 0 colorable 831 375 1440 2 1 59 12 0 191 excl=(2,2,1)+(0,0,2)+(1,3,1)+(0,4,1) forbidden=465
+8 4 8 4 4 0 colorable 273 0 0 0 0 0 1 0 4 excl=(2,2,1)+(0,0,2) forbidden=300 root_cert=certs/n8_d4_k8_t4_4_0.col round=1 excl2=1
+8 2 16 0 0 4 colorable 2571 734 768 101046543 100739928 26696843 0 0 139749 excl=none forbidden=0 excl2=1
+8 2 16 2 2 3 colorable 2571 726 48 87939294 87679105 5082184 11 0 63453 excl=(0,0,4) forbidden=30 excl2=1
+8 2 16 1 3 3 colorable 2773 844 72 4538 4498 10568 11 0 383 excl=(0,0,4)+(2,2,3) forbidden=255 excl2=1
+8 0 16 0 0 4 colorable 1964 244 1152 85 81 540 11 0 457 excl=none forbidden=0 excl2=1
+8 0 16 0 4 3 colorable 2461 619 144 327610 325963 190383 12 0 857 excl=(0,0,4) forbidden=66 excl2=1
+8 1 14 1 1 3 colorable 1768 518 72 3389 3362 3191 10 0 419 excl=none forbidden=0 excl2=1
+8 1 14 1 5 2 colorable 2320 1047 240 32 31 546 11 0 444 excl=(1,1,3)+(0,2,3) forbidden=470 excl2=1
+8 1 16 0 0 4 colorable 2314 360 576 236 229 1265 11 0 399 excl=none forbidden=0 excl2=1
+8 1 16 1 3 3 colorable 2614 576 36 12791 12675 13926 11 0 429 excl=(0,0,4) forbidden=34 excl2=1
+8 1 16 0 4 3 colorable 2745 560 288 785 775 2330 11 0 333 excl=(0,0,4)+(1,3,3) forbidden=315 excl2=1
+8 0 12 0 4 2 colorable 1394 470 96 12094 11963 9793 10 0 344 excl=(0,0,3) forbidden=38 excl2=1
+8 1 12 0 0 3 colorable 1212 540 576 20383 20204 21042 10 0 475 excl=none forbidden=0 excl2=1
+8 1 12 1 3 2 colorable 1490 670 24 1398685 1389954 355382 11 0 1544 excl=(0,0,3) forbidden=24 excl2=1
+8 1 12 0 4 2 colorable 1744 316 96 19 18 221 10 0 301 excl=(0,0,3)+(1,3,2) forbidden=441 excl2=1
+8 2 12 2 2 2 colorable 1493 694 32 1861012 1850630 397254 10 0 1691 excl=none forbidden=0 excl2=1
+8 2 12 0 0 3 colorable 1515 666 576 116 112 642 11 0 10953 excl=(2,2,2) forbidden=360 excl2=1
+8 2 12 1 3 2 colorable 1819 874 24 18136 17944 11397 10 0 415 excl=(2,2,2)+(0,0,3) forbidden=305 excl2=1
+8 2 12 0 4 2 colorable 2102 860 384 105 102 766 12 0 572 excl=(2,2,2)+(0,0,3)+(1,3,2) forbidden=620 excl2=1
+8 3 12 2 2 2 colorable 1557 734 32 225609543 224683404 8519969 11 0 121739 excl=none forbidden=0 excl2=1
+8 3 12 0 0 3 colorable 1566 724 1152 7 6 358 11 0 329 excl=(2,2,2) forbidden=504 excl2=1
+8 3 12 1 3 2 colorable 1848 1064 96 4921 4877 9408 11 0 377 excl=(2,2,2)+(0,0,3) forbidden=370 excl2=1
+8 3 14 1 1 3 colorable 1942 654 96 226375007 225530598 14928277 11 0 111583 excl=none forbidden=0 excl2=1
+8 3 14 3 3 2 colorable 1942 530 144 116 113 912 11 0 557 excl=(1,1,3) forbidden=240 excl2=1
+8 3 14 0 2 3 colorable 2098 910 576 390 384 3127 11 0 549 excl=(1,1,3)+(3,3,2) forbidden=200 excl2=1
+8 4 8 2 2 1 colorable 556 396 64 67412 66495 37393 9 0 317 excl=none forbidden=0 excl2=1
+8 4 8 0 0 2 colorable 564 404 3072 5 4 112 9 0 309 excl=(2,2,1) forbidden=288 excl2=1
+8 4 8 1 3 1 colorable 763 552 288 16 15 245 10 0 359 excl=(2,2,1)+(0,0,2)+(4,4,0) forbidden=292 excl2=1
+8 5 8 0 0 2 colorable 400 302 15360 1504 1452 9122 8 0 229 excl=none forbidden=0 excl2=1
+8 5 8 2 2 1 colorable 400 270 384 605 595 1583 8 0 267 excl=(0,0,2) forbidden=6 excl2=1

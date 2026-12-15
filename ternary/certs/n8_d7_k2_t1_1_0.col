@@ -1,0 +1,17 @@
+# 9-colouring certificate (hell_driver v2 root probe)
+# n=8 d=7 k2=2 type=(1,1,0) excl=none forbidden=0 parity=1 U=14 edges=85
+# lines: vertex colour; vertex = sum (x_i+1)*3^i, x_i in {-1,0,1}; first lines = base (start, type vertex)
+1093 1
+3281 2
+3277 9
+3271 8
+3253 7
+3199 6
+3037 5
+2551 4
+4009 4
+3523 5
+3361 6
+3307 7
+3289 8
+3283 9
