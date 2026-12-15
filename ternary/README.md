@@ -9,17 +9,69 @@ $\{-1,0,1\}$-Cube in Dimensions 7 and 8* (I. Batmanov, V. Voronov):
 
 The paper contains the mathematical part of the construction (lenses, minimal
 counterexamples, the parity class, edge types, the exclusion lemma, the cube-and-conquer
-enumeration with a canonical form) and a summary of the results by pair. What was moved
-out of the paper is here.
+enumeration with a canonical form) and a summary of the results by pair. Here are the
+programs that produced the results and everything that was moved out of the paper.
 
 | file | content |
 |---|---|
+| `seq/` | sequential enumeration (the method of the Boolean cube): all hard pairs of $n = 6, 7$ and ten of $n = 8$ |
+| `cnc/` | cube-and-conquer driver for the remaining 20 pairs of $n = 8$ (59 edge-type subproblems) |
 | [RESULTS.md](RESULTS.md) | all tables: the hard pairs of $n = 8$, the sequential runs for $n = 6, 7$ and for ten pairs of $n = 8$, all 59 edge-type subproblems of $n = 8$, the first version of the program |
 | [DETAILS.md](DETAILS.md) | technical details: parameters, the three versions of the program and the chronology of the $n = 8$ computation, the colouring oracle, measurements of the optimisations, the kernel candidate of the first version, why the exclusion must be invariant under the stabiliser of the starting edge, a further reduction not used in the computation |
 | `certs/` | the 235 certificates of the root phase for $n = 8$: 9-colourings of whole candidate sets, one file per subproblem |
 | `verify_certs.py` | independent check of the certificates (standard library only) |
 | `data/results.tsv` | verdict of every subproblem of the final $n = 8$ run (286 subproblems of 134 pairs) |
 | `data/root.tsv` | every call of the root phase of that run (round, time limit, seed, answer, time, size) |
+
+## Programs
+
+Build everything from the repository root with `./build.sh` (a C++17 compiler is
+enough); the binaries go to `build/`. The solver
+[kissat](https://github.com/arminbiere/kissat) is called as an external binary.
+
+**Sequential enumeration** (`seq/`). As for the Boolean cube, the scientific parameters
+of every program (dimension, list of pairs, time limits, portion size) are fixed in its
+source. Each program takes `[path to kissat] [work dir]`; the work dir must exist, and
+without arguments the author's paths are used.
+
+| program | what it does |
+|---|---|
+| `v3_n6_local`, `v3_n7_local`, `v3_n8_local` | colours the whole lens of every pair $(d, k^2)$ with a limit of 5 s; the pairs that fail are the hard pairs |
+| `v3_n6_deep` | the 8 hard pairs of $n = 6$ (Table 2) |
+| `v3_n7_deep`, `v3_n7_deep_dedup`, `v3_n7_deep_2` | runs on the hard pairs of $n = 7$; together they close all 20 (Table 2 takes each pair from the first run that closed it) |
+| `v3_n8_deep_dedup`, `v3_n8_deep_dedup_2`, `v3_n8_deep_dedup_4` | runs on the hard pairs of $n = 8$; together they close the ten pairs of Table 3, the other 20 did not finish and are treated by `cnc/` |
+
+```bash
+mkdir -p work
+./build/v3_n7_deep /path/to/kissat work
+```
+
+**Cube-and-conquer** (`cnc/`): `cnc101.h` (the enumeration: root phase, chunk, nodes,
+canonical form, pool of worker processes), `core.h` (geometry, edge types, lenses,
+exclusion of earlier types), `col_ls.h` (local search), `col_check.h` (check of a
+colouring from scratch), `sat.*` (CNF encoding and calls of kissat),
+`experiments/hell_driver.cpp` (the driver over pairs and edge types). The final run:
+
+```bash
+mkdir -p work/n8
+./build/hell_driver --kissat /path/to/kissat --pairs ternary/cnc/pairs_n8_all.txt \
+    --run-dir work/n8 --cores 7
+```
+
+`pairs_n8_all.txt` lists all 134 pairs of $n = 8$ whose lens has a pair at the given
+distance, `pairs_n8_hell.txt` only the 20 pairs of Table 4. The defaults of the options
+are the parameters of the final run (DETAILS.md, Section 5); `--ls-ms 0 --no-excl2` gives
+version 2 of the program (kissat only, the weak exclusion). Further options:
+`--check-types` compares the list of edge types with the orbits of the stabiliser computed
+by brute force, `--dry` prints the plan (subproblems, candidate sets, exclusions) without
+solving anything, `--resume` continues a stopped run, `--help` lists the rest. The run
+directory receives `results.tsv` and `root.tsv` (format below), `certs/`, checkpoints,
+and kernel candidates, if any, in `kernels.txt`; the progress goes to stdout. The 20
+pairs take several days on a laptop, most of it in the four large trees of Table 4.
+
+As for the Boolean cube, a solver timeout counts as "not coloured". On a slower machine
+this can only make the trees larger; it cannot produce a false proof, since every
+element of the covering system needs a colouring that was actually found.
 
 ## Checking the certificates
 
