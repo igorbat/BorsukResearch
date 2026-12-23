@@ -1,13 +1,15 @@
-# Результаты сборки и рабочие файлы прогонов
+# Builds and experiment output
 build/
+work/
 *.o
 *.cnf
 *.txt.tmp
-
-# Логи прогонов
 *.log
+__pycache__/
+/upper_bounds/*.aux
+/upper_bounds/*.out
 
-# Системное
+# Local tools
 .DS_Store
 .vscode/
 .idea/

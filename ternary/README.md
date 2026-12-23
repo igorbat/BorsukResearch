@@ -1,124 +1,170 @@
-# Borsuk problem for subsets of the ternary cube $\{-1,0,1\}^n$
+# Ternary cube
 
-Companion material to the paper *The Borsuk Problem for Subsets of the Vertices of the
-$\{-1,0,1\}$-Cube in Dimensions 7 and 8* (I. Batmanov, V. Voronov):
+[Borsuk Research](../README.md) · [Paper on arXiv](https://arxiv.org/abs/2612.29020) · [Results](RESULTS.md) · [Technical details](DETAILS.md) · [Data](data/)
 
-* **every subset $V \subset \{-1,0,1\}^n$, $|V| \ge 2$, with $n \le 8$ can be partitioned
-  into $n+1$ parts of smaller diameter** (for $n \le 6$ this was shown by Goldstein, 2012;
-  $n = 6$ is verified again, $n = 7$ and $n = 8$ are new).
+Igor Batmanov, *The Borsuk Problem for Subsets of the Vertices of the
+$\{-1,0,1\}$-Cube in Dimensions 7 and 8*.
 
-The paper contains the mathematical part of the construction (lenses, minimal
-counterexamples, the parity class, edge types, the exclusion lemma, the cube-and-conquer
-enumeration with a canonical form) and a summary of the results by pair. Here are the
-programs that produced the results and everything that was moved out of the paper.
+**Every subset of $\{-1,0,1\}^n$ with at least two vertices admits a
+partition into at most $n+1$ parts of strictly smaller diameter for
+$n\le 8$.** Goldstein proved the result through dimension 6 in 2012.
+This project verifies dimension 6 again and establishes dimensions 7 and 8.
 
-| file | content |
-|---|---|
-| `seq/` | sequential enumeration (the method of the Boolean cube): all hard pairs of $n = 6, 7$ and ten of $n = 8$ |
-| `cnc/` | cube-and-conquer driver for the remaining 20 pairs of $n = 8$ (59 edge-type subproblems) |
-| [RESULTS.md](RESULTS.md) | all tables: the hard pairs of $n = 8$, the sequential runs for $n = 6, 7$ and for ten pairs of $n = 8$, all 59 edge-type subproblems of $n = 8$, the first version of the program |
-| [DETAILS.md](DETAILS.md) | technical details: parameters, the three versions of the program and the chronology of the $n = 8$ computation, the colouring oracle, measurements of the optimisations, the kernel candidate of the first version, why the exclusion must be invariant under the stabiliser of the starting edge, a further reduction not used in the computation |
-| `certs/` | the 235 certificates of the root phase for $n = 8$: 9-colourings of whole candidate sets, one file per subproblem |
-| `verify_certs.py` | independent check of the certificates (standard library only) |
-| `data/results.tsv` | verdict of every subproblem of the final $n = 8$ run (286 subproblems of 134 pairs) |
-| `data/root.tsv` | every call of the root phase of that run (round, time limit, seed, answer, time, size) |
+The paper describes the covering construction, the reduction to minimal
+counterexamples, the parity restriction, edge types, the exclusion lemma
+and the cube-and-conquer enumeration. Each pair $(d,k^2)$ specifies the
+minimum number of zero coordinates of a vertex and the squared diameter.
 
-## Programs
-
-Build everything from the repository root with `./build.sh` (a C++17 compiler is
-enough); the binaries go to `build/`. The solver
-[kissat](https://github.com/arminbiere/kissat) is called as an external binary.
-
-**Sequential enumeration** (`seq/`). As for the Boolean cube, the scientific parameters
-of every program (dimension, list of pairs, time limits, portion size) are fixed in its
-source. Each program takes `[path to kissat] [work dir]`; the work dir must exist, and
-without arguments the author's paths are used.
-
-| program | what it does |
-|---|---|
-| `v3_n6_local`, `v3_n7_local`, `v3_n8_local` | colours the whole lens of every pair $(d, k^2)$ with a limit of 5 s; the pairs that fail are the hard pairs |
-| `v3_n6_deep` | the 8 hard pairs of $n = 6$ (Table 2) |
-| `v3_n7_deep`, `v3_n7_deep_dedup`, `v3_n7_deep_2` | runs on the hard pairs of $n = 7$; together they close all 20 (Table 2 takes each pair from the first run that closed it) |
-| `v3_n8_deep_dedup`, `v3_n8_deep_dedup_2`, `v3_n8_deep_dedup_4` | runs on the hard pairs of $n = 8$; together they close the ten pairs of Table 3, the other 20 did not finish and are treated by `cnc/` |
-
-```bash
-mkdir -p work
-./build/v3_n7_deep /path/to/kissat work
-```
-
-**Cube-and-conquer** (`cnc/`): `cnc101.h` (the enumeration: root phase, chunk, nodes,
-canonical form, pool of worker processes), `core.h` (geometry, edge types, lenses,
-exclusion of earlier types), `col_ls.h` (local search), `col_check.h` (check of a
-colouring from scratch), `sat.*` (CNF encoding and calls of kissat),
-`experiments/hell_driver.cpp` (the driver over pairs and edge types). The final run:
-
-```bash
-mkdir -p work/n8
-./build/hell_driver --kissat /path/to/kissat --pairs ternary/cnc/pairs_n8_all.txt \
-    --run-dir work/n8 --cores 7
-```
-
-`pairs_n8_all.txt` lists all 134 pairs of $n = 8$ whose lens has a pair at the given
-distance, `pairs_n8_hell.txt` only the 20 pairs of Table 4. The defaults of the options
-are the parameters of the final run (DETAILS.md, Section 5); `--ls-ms 0 --no-excl2` gives
-version 2 of the program (kissat only, the weak exclusion). Further options:
-`--check-types` compares the list of edge types with the orbits of the stabiliser computed
-by brute force, `--dry` prints the plan (subproblems, candidate sets, exclusions) without
-solving anything, `--resume` continues a stopped run, `--help` lists the rest. The run
-directory receives `results.tsv` and `root.tsv` (format below), `certs/`, checkpoints,
-and kernel candidates, if any, in `kernels.txt`; the progress goes to stdout. The 20
-pairs take several days on a laptop, most of it in the four large trees of Table 4.
-
-As for the Boolean cube, a solver timeout counts as "not coloured". On a slower machine
-this can only make the trees larger; it cannot produce a false proof, since every
-element of the covering system needs a colouring that was actually found.
+| Material | Contents |
+| --- | --- |
+| [Sequential enumeration](seq/) | All hard pairs in dimensions 6 and 7 and ten in dimension 8 |
+| [Cube-and-conquer](cnc/) | The remaining 20 hard pairs in dimension 8, split into 59 edge-type subproblems |
+| [Results](RESULTS.md) | Tables of hard pairs, sequential runs, edge-type subproblems and the first version of the program |
+| [Technical details](DETAILS.md) | Parameters, development of the three versions, the colouring oracle, optimisation measurements, the first kernel candidate, invariance under the edge stabiliser and a further reduction |
+| [Certificates](certs/) | 235 nine-colourings of whole candidate sets found in the root phase for dimension 8 |
+| [Subproblem data](data/results.tsv) | All 286 subproblems of 134 pairs in the final run |
+| [Root phase data](data/root.tsv) | All 340 calls in the root phase of that run |
 
 ## Checking the certificates
+
+Run all examples from `ternary/`. The [independent checker](verify_certs.py)
+uses only the Python standard library.
 
 ```bash
 python3 -I verify_certs.py certs
 ```
 
-For each certificate the script rebuilds the candidate set of the subproblem from the
-definitions (start vertex, edge type, lens, parity restriction, exclusion of earlier
-types), without the code of the program, and checks that the certificate colours exactly
-this set, uses colours $1, \dots, n+1$ and has no monochromatic pair at the diameter.
-Expected last line: `checked 235, invalid 0`. It takes a few minutes.
+The expected last line is `checked 235, invalid 0`. The check takes a few
+minutes. For each certificate, the script reconstructs the candidate set
+from the start vertex, edge type, lens, parity restriction and exclusions.
+It checks that the certificate colours exactly that set, uses only colours
+$1,\dots,n+1$ and has no monochromatic pair at the diameter. These
+certificates cover the cases solved in the root phase. The remaining
+51 subproblems required search trees.
 
-A certificate file starts with comment lines, e.g.
+## Building the programs
 
+Run `./build.sh` with Bash and a C++17 compiler (`g++` by default, or set
+`CXX=clang++`). The 11 executables go to `build/`. For the experiments,
+replace `/path/to/kissat` with the path to a compiled
+[Kissat](https://github.com/arminbiere/kissat) executable.
+
+### Sequential enumeration
+
+Each source file in [seq/experiments/](seq/experiments/) fixes the
+dimension, pairs, time limits and chunk size. Pass the solver path and
+an existing working directory to override the machine-specific defaults.
+
+```bash
+mkdir -p work/seq
+./build/v3_n7_deep /path/to/kissat work/seq
 ```
+
+| Program | Task |
+| --- | --- |
+| `v3_n6_local`, `v3_n7_local`, `v3_n8_local` | Try to colour the whole lens of each pair within five seconds. The remaining pairs are called hard. |
+| `v3_n6_deep` | Solve the eight hard pairs in dimension 6 (Table 2). |
+| `v3_n7_deep`, `v3_n7_deep_dedup`, `v3_n7_deep_2` | Together solve all 20 hard pairs in dimension 7. Table 2 reports the first successful run for each pair. |
+| `v3_n8_deep_dedup`, `v3_n8_deep_dedup_2`, `v3_n8_deep_dedup_4` | Together solve the ten pairs in Table 3. The other 20 pairs required cube-and-conquer. |
+
+### Cube-and-conquer
+
+Preview all 134 pairs in dimension 8 without starting the solver.
+
+```bash
+./build/hell_driver --dry --pairs cnc/pairs_n8_all.txt --run-dir work/plan
+```
+
+To run the enumeration with the final parameters, use the following command.
+The 20 hard pairs alone take several days on a laptop. The four largest
+trees in Table 4 account for most of that time.
+
+```bash
+mkdir -p work/n8
+./build/hell_driver --kissat /path/to/kissat --pairs cnc/pairs_n8_all.txt \
+    --run-dir work/n8 --cores 7
+```
+
+[pairs_n8_all.txt](cnc/pairs_n8_all.txt) lists every pair whose lens
+contains an edge at the specified distance. [pairs_n8_hell.txt](cnc/pairs_n8_hell.txt)
+selects the 20 pairs of Table 4. Section 5 of [DETAILS.md](DETAILS.md)
+describes the defaults.
+
+| Option | Effect |
+| --- | --- |
+| `--dry` | Print subproblems, candidate sets and exclusions. |
+| `--resume` | Continue a stopped run. |
+| `--check-types` | Compare edge types with stabiliser orbits computed by brute force. |
+| `--ls-ms 0 --no-excl2` | Use the settings of version 2, with Kissat alone and the weaker exclusion rule. |
+| `--help` | List all options. |
+
+The driver prints progress and writes `results.tsv`, `root.tsv`, `certs/`
+and checkpoints to the run directory. It records any kernel candidates
+in `kernels.txt`. A timeout can increase the search tree. Each member of
+the covering family still requires a successful colouring.
+
+The [driver](cnc/experiments/hell_driver.cpp) iterates over pairs and
+edge types. [cnc101.h](cnc/cnc101.h) implements the root phase, chunking,
+tree search, canonical form and worker pool. [core.h](cnc/core.h) defines
+the geometry, lenses, edge types and exclusions. [col_ls.h](cnc/col_ls.h)
+performs local search, [col_check.h](cnc/col_check.h) checks colourings
+from scratch and [sat.cpp](cnc/sat.cpp) encodes the SAT instances and
+calls Kissat.
+
+## Certificate format
+
+Each certificate starts with a header like this one.
+
+```text
 # 9-colouring certificate (hell_driver v2 root probe)
 # n=8 d=0 k2=10 type=(0,2,2) excl=none forbidden=0 parity=1 U=668 edges=32894
 # lines: vertex colour; vertex = sum (x_i+1)*3^i, x_i in {-1,0,1}; first lines = base (start, type vertex)
 ```
 
-followed by lines `vertex colour`. `excl` lists the earlier types of the pair, `excl2=1`
-marks the strengthened exclusion (Lemma 6 of the paper), `parity=1` the restriction to
-one parity class of the number of zeros.
+Each subsequent line gives a vertex and its colour. The `excl` field
+lists earlier types for the pair, `excl2=1` marks the strengthened
+exclusion of Lemma 6 and `parity=1` restricts the number of zeros to a
+single parity class.
 
-**Coordinates.** The program puts the zero coordinates of the start vertex first,
-$s = (0^d, (-1)^{n-d})$, while the paper writes $s_d = ((-1)^{n-d}, 0^d)$; the two
-differ by a permutation of the coordinates. The edge type $(z_1, a_0, a_1)$ is the same.
+The program puts the zero coordinates of the start vertex first,
+$s=(0^d,(-1)^{n-d})$. The paper writes $s_d=((-1)^{n-d},0^d)$. These
+conventions differ by a permutation of coordinates and give the same
+edge type $(z_1,a_0,a_1)$.
 
 ## Raw data
 
-`data/results.tsv`: one line per subproblem,
-`n d k2 z1 a0 a1 verdict lens chunk stab nodes pruned dedup_skipped sat_calls anomalies seconds`
-followed by `key=value` fields. `lens` is the size of the candidate set (without $s$ and
-$t$), `chunk`, `stab`, `nodes`, `pruned`, `dedup_skipped` are $c$, $|G_0|$ and the counts of
-the search tree, `excl` lists the earlier types, `forbidden` is the number of candidates
-removed by the exclusion, `root_cert` names the certificate and `round` the round of the
-root phase in which it was found, and `excl2=1` marks the 30 subproblems closed by the
-third version of the program. The verdict is `colorable` for all 286 subproblems; the 235
-with `chunk = 0` and a `root_cert` were closed in the root phase, the others by a tree.
-`anomalies` (kernel candidates) is 0 everywhere.
+The final run began with version 2 and continued with version 3. It
+included pairs with odd $k^2$ and pairs outside the hard cases as a
+cross-check.
 
-`data/root.tsv`: one line per call of the root phase (340 calls: 235 `SAT`, 22 `UNSAT`,
-83 `UNKNOWN`), `n d k2 z1 a0 a1 round tl seed verdict seconds U edges` (`tl` — time limit
-in seconds, `U` — number of vertices including $s$ and $t$, `edges` — number of pairs at
-the diameter).
+### [Subproblems](data/results.tsv)
 
-These two files are the final run (the second version of the program continued by the
-third, see DETAILS.md); the subproblems with odd $k^2$ and the pairs that are not hard
-were included as a cross-check.
+Each row contains the following columns followed by `key=value` fields.
+
+```text
+n d k2 z1 a0 a1 verdict lens chunk stab nodes pruned dedup_skipped sat_calls anomalies seconds
+```
+
+- `lens` counts candidates excluding the mandatory vertices $s$ and $t$.
+  `chunk` and `stab` give the chunk size $c$ and stabiliser order $|G_0|$.
+  `nodes`, `pruned` and `dedup_skipped` record search tree counts.
+- `excl` lists earlier types and `forbidden` counts candidates removed
+  by exclusion. `excl2=1` marks the 30 cases closed by version 3.
+- `root_cert` gives the certificate path and `round` the root phase
+  round in which the colouring was found.
+
+All 286 verdicts are `colorable`. The 235 cases solved in the root phase
+have `chunk=0` and a `root_cert` field. The kernel candidate count
+(`anomalies`) is zero throughout.
+
+### [Root phase](data/root.tsv)
+
+Each row describes one solver call. The 340 calls returned 235 `SAT`,
+22 `UNSAT` and 83 `UNKNOWN` verdicts.
+
+```text
+n d k2 z1 a0 a1 round tl seed verdict seconds U edges
+```
+
+Here `tl` is the time limit in seconds, `U` counts vertices including
+$s$ and $t$, and `edges` counts pairs at the diameter.
