@@ -5,8 +5,8 @@ $(d, k^2)$ consists of the number $d$ of zero coordinates of a most corner-like 
 the squared diameter $k^2$; $L = L_{d,k^2}$ is the lens of the start vertex $s_d$
 (including $s_d$); $\tau = (z_1, a_0, a_1)$ is an edge type; $\Lambda_0$ is the edge lens
 without the two mandatory vertices $s$ and $t_\tau$. Counts are given in the format
-`depth:count`, as in the tables of the Boolean cube ([RESULTS.md](../RESULTS.md) at the
-top of the repository); the depth is the number of mandatory vertices including $s_d$.
+`depth:count`, as in the [Boolean cube tables](../boolean/RESULTS.md).
+The depth is the number of mandatory vertices including $s_d$.
 All times are wall-clock times on a laptop with an Apple M4 Pro processor.
 
 ## Table 1. Hard pairs for n = 8

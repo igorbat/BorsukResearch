@@ -1,6 +1,12 @@
 # Upper Bounds for Borsuk Numbers in Dimensions 9 to 32
 
-**Igor Batmanov** · [Version 2](main_upper_bounds_borsuk_v2.pdf) · [LaTeX source](main_upper_bounds_borsuk_v2.tex) · [Bounds by method](bounds_v2.csv)
+[Borsuk Research](../README.md) · [Version 2 (PDF)](main_upper_bounds_borsuk_v2.pdf) · [LaTeX source](main_upper_bounds_borsuk_v2.tex) · [Bounds by method](bounds_v2.csv)
+
+Igor Batmanov, *Upper Bounds for Borsuk Numbers in Dimensions 9 to 32*.
+
+The manuscript gives upper bounds for partitions of arbitrary bounded
+sets of positive diameter into parts of strictly smaller diameter. These
+include $b(9)\le 80$ and $b(16)\le 5305$.
 
 Theorem 1 lists all 24 bounds. Sections 2 and 3 construct nonobtuse
 covers using parity and weights modulo three. Section 4 proves that eight
@@ -10,15 +16,12 @@ illumination. Section 7 contains the numerical certificate for dimensions
 16 through 32 and compares the results with earlier constructions.
 Section 8 gives the asymptotic consequences.
 
-## Build and check version 2
+## Check the numerical results
 
-Run the commands below from this directory. The source contains its own
-bibliography. To build the PDF only the TeX source is needed. The
-verification scripts use Python 3.10 or later with the standard library.
+Run the examples from `upper_bounds/`. The verification scripts use
+Python 3.10 or later with the standard library.
 
 ```sh
-pdflatex -interaction=nonstopmode -halt-on-error main_upper_bounds_borsuk_v2.tex
-pdflatex -interaction=nonstopmode -halt-on-error main_upper_bounds_borsuk_v2.tex
 python3 -B scripts/v2/check.py
 ```
 
@@ -34,3 +37,13 @@ of the available bounds from the two methods.
 - [crosscheck.py](scripts/v2/crosscheck.py) reads the certificate from the v2 source and checks it using integration by parts and the reciprocal probability series.
 
 The numerical checks do not establish the geometric arguments or the priority of the results. Independent review is pending.
+
+## Build the PDF
+
+The LaTeX source includes its own bibliography. Run pdfLaTeX twice to
+resolve cross-references.
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error main_upper_bounds_borsuk_v2.tex
+pdflatex -interaction=nonstopmode -halt-on-error main_upper_bounds_borsuk_v2.tex
+```
