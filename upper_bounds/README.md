@@ -16,6 +16,10 @@ illumination. Section 7 contains the numerical certificate for dimensions
 16 through 32 and compares the results with earlier constructions.
 Section 8 gives the asymptotic consequences.
 
+The [separate manuscript on the asymptotic bound](../asymptotic/README.md)
+improves the exponential base for partitions from $2^{1/4}$ in Section 8
+to below $1.16572$.
+
 ## Check the numerical results
 
 Run the examples from `upper_bounds/`. The verification scripts use
