@@ -24,10 +24,10 @@ def bracket(name, x, digits=16):
 
 
 def check():
-    beta, rho, s, sigma, zeta, tangent, omega, u = map(F, (
-        '0.78425', '0.85092', '0.1259', '0.72522', '0.67317', '1.34065',
-        '0.012445', '0.7967'))
-    target = F('1.16572')
+    beta, rho, s, sigma, zeta, tangent, omega = map(F, (
+        '0.78434', '0.852055', '0.12633', '0.72272', '0.67123', '1.34015',
+        '0.012053'))
+    target = F('1.16544')
     require(0 < s < sigma < 1 and 0 < rho < 1 and 0 < zeta <= 1, 'domain')
     require(min(beta, omega, tangent) > 0, 'signs')
     B = (1 + zeta*zeta) / 4
@@ -57,26 +57,26 @@ def check():
         return majorant(j) - 2*A*s*beta * a**(j-1) * b**j / tangent
 
     d1, d2 = coeff(1), coeff(2)
-    margin1, margin2 = 2*omega*(3*u-1)-d1, -4*omega-d2
-    require(min(margin1, margin2) > F(1, 10**6), 'low degrees')
+    margin1, margin2 = 3*omega-d1, -4*omega-d2
+    require(margin1 > F('1.5e-6') and margin2 > F('2e-6'), 'low degrees')
     # Of the three positive sequences in majorant(j), the ratios are
     # a^2, (1+1/j)*a^2 and b^2, all < 1 for j >= 3.
     max_ratio = max(a*a, F(4, 3)*a*a, b*b)
     require(4*sigma**4 < 3 and max_ratio < 1, 'tail ratios')
     tail = majorant(3)
-    require(tail < F('-0.086'), 'infinite tail')
+    require(tail < F('-0.084'), 'infinite tail')
     for name, value in [('d1', d1), ('d2', d2), ('margin1', margin1),
                         ('margin2', margin2), ('4*sigma^4', 4*sigma**4),
                         ('max ratio', max_ratio), ('tail bound', tail),
-                        ('-0.086 - tail bound', F('-0.086')-tail)]:
+                        ('-0.084 - tail bound', F('-0.084')-tail)]:
         bracket(name, value)
 
-    q = m0/tangent - 1 + F(3, 2)*omega*u*u
+    q = m0/tangent - 1 + omega
     require(0 < q < 1, 'exp series')
     # Compare directly after clearing the positive denominator 6-2q.
     denom = 6 - 2*q
     numerator = tangent * (6 + 4*q + q*q)
-    cutoff = target**2 - F('0.0000075')
+    cutoff = target**2 - F('0.0000027')
     require(denom > 0 and numerator < cutoff*denom, 'strict printed gap')
     upper = numerator/denom
     # A separate exact comparison in log coordinates.
@@ -91,7 +91,7 @@ def check():
                         ('cutoff - upper square', cutoff-upper),
                         ('2*(v+v^3/3) - q', log_margin)]:
         bracket(name, value)
-    require(upper < F('1.1657168')**2, 'additional upper bound')
+    require(upper < F('1.16543883')**2, 'additional upper bound')
     print('PASS (all comparisons exact)')
 
 

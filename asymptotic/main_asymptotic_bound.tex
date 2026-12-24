@@ -5,7 +5,7 @@
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks=true,urlcolor=MidnightBlue,linkcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
 \hypersetup{pdftitle={A Hessian inequality for the exponential bound on Borsuk's partition number},
-            pdfauthor={Igor Batmanov}}
+            pdfauthor={Igor Batmanov}, pdfsubject={Version 2. Gaussian Hessians and the Borsuk number}}
 \usepackage{fancyhdr}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\textsc{Borsuk's partition problem}}
@@ -18,126 +18,140 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\R}{\mathbb R}
 \newcommand{\tr}{\operatorname{tr}}
-\newcommand{\ip}[2]{\langle #1,#2\rangle}
 \newcommand{\HS}{\mathrm{HS}}
-\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\rank}{\operatorname{rank}}
 \newcommand{\Id}{\mathrm{Id}}
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
 \title{\textbf{A Hessian inequality for the exponential bound\\ on Borsuk's partition number}}
 \author{Igor Batmanov}
-\date{}
+\date{\small Version 2}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let $J$ be a weak Hessian with operator norm at most one almost everywhere.
-Let $L$ and $J_3$ be its first and third Hermite components under standard
-Gaussian measure and put $S=\E L^2$.
-We obtain $\frac32\tr S^2\le\tr S+\E\|J_3\|_{\HS}^2$ by retaining a
-quadratic component of $(J-L)L$. With the common self-dual cone and
-Gaussian transport of the AI-originated note \cite{AI}, this gives an
-exponential upper bound below $1.16572$ for Borsuk's partition problem.
-The proof uses the elementary logarithmic Jacobian estimate.
+Write $L$ and $J_3$ for its first and third Gaussian Hermite components
+and put $S=\E L^2$. We prove
+$\frac32\tr S\le\rank S+\E\|J_3\|_{\HS}^2$.
+The proof normalises the nonzero columns of $L$ in an eigenbasis of $S$
+and uses the symmetry of a quadratic Hermite coefficient in each column.
+Combined with a common self-dual cone and Gaussian transport, this gives
+an exponential upper bound below $1.16544$ for Borsuk's partition problem.
 \end{abstract}
 
-\begin{theorem}
-Let $b(n)$ be the least number of sets of strictly smaller diameter
+\begin{theorem}\label{thm:main}
+Let $b(n)$ be the least number of parts of strictly smaller diameter
 sufficient to partition every bounded set of positive diameter in $\R^n$.
 Then
 \[
-             \limsup_{n\to\infty} b(n)^{1/n}<1.16572 .
+             \limsup_{n\to\infty} b(n)^{1/n}<1.16544 .
 \]
 \end{theorem}
 
-The main step is Lemma~\ref{lem:key}. The Gaussian proposal, the reduction
-to a common latitude and the entropy argument come from \cite[Sections 2
-and 5]{AI}, which reports a bound below $1.166374$ and is labelled
-unverified by its curator. The tensor pairings and norm estimate below
-build on \cite[equations (4)--(5) and Lemma 3.1]{AI}.
-We give the steps needed here in full. Each radial shell has one cone
-common to all its vertices. The conclusion concerns partitions only
-and gives no corresponding bound for illumination or for arbitrary
-positive polars.
+The Gaussian map, the reduction to a common latitude and the entropy
+argument come from \cite[Sections 2 and 5]{AI}, which reports a bound
+below $1.166374$. The tensor pairings build on
+\cite[equations (4)--(5) and Lemma 3.1]{AI}. We give the argument in full.
+The bound applies to partitions.
+
+The first version of this paper gave $1.16572$. To see where the
+improvement enters, put $m=\tr S/N$ and $h_3=\|J_3\|_2^2/N$ in
+dimension $N$. The previous estimate gave $h_3\ge 3m^2/2-m$.
+Lemma~\ref{lem:key} gives $h_3\ge 3m/2-1$, a gain of
+$(1-m)(3m/2-1)$ for $2/3<m<1$. Since $m+h_3\le1$ by orthogonality
+and contraction, we also have $m\le4/5$.
 
 \section{The Hessian estimate}
-Use a standard Gaussian vector $G$ in $\R^N$. For matrix fields write
-\[
- (P,Q)=\E\tr(P^{\mathsf T}Q),\qquad \|P\|_2^2=(P,P).
-\]
-Write $P_j$ for the orthogonal Hermite projection of degree $j$.
-For a tensor $C$ symmetric in its last $j$ indices, $I_j(C)$ denotes its
-contraction against the order-$j$ Wick tensor of $G$. In particular
-$:G_iG_j:=G_iG_j-\delta_{ij}$ and $\|I_j(C)\|_2^2=j!\|C\|_{\HS}^2$.
-All index sums are over ordered indices.
+
+Let $G$ be standard Gaussian in $\R^N$. For a matrix field $P=P(G)$
+write $\|P\|_2^2=\E\|P\|_{\HS}^2$ and denote its orthogonal Hermite
+projection of degree $j$ by $P_j$. For coefficients $B$ symmetric in
+their last $j$ indices, $I_j(B)$ denotes contraction against the
+order-$j$ Wick tensor of $G$. Thus $:G_kG_l:=G_kG_l-\delta_{kl}$
+and $\|I_j(B)\|_2^2=j!\|B\|_{\HS}^2$. All sums use ordered indices.
 
 \begin{lemma}\label{lem:key}
 Let $J$ be a symmetric matrix field with $\|J\|_{\rm op}\le1$ almost
-everywhere. Suppose its first and third Hermite coefficients
-$J_1=I_1(T)$ and $J_3=I_3(D)$ are fully symmetric in all three and
-all five indices, respectively. With $L=J_1$ and $S=\E L^2$,
+everywhere. Suppose $J_1=I_1(T)$ and $J_3=I_3(D)$, where $T$ and $D$
+are fully symmetric in all three and all five indices, respectively.
+With $L=J_1$ and $S=\E L^2$,
 \begin{equation}\label{eq:key}
- \frac32\tr S^2\le\tr S+\|J_3\|_2^2 .
+ \frac32\tr S\le\rank S+\|J_3\|_2^2 .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Put $L=\sum_i G_i A_i$ with $(A_i)_{jk}=T_{ijk}$. For any $z$,
-$\E|Lz|^2\le\E|Jz|^2\le|z|^2$, so $S=\sum_i A_i^2\preceq I$.
-For the moment use unnormalised traces. Define
+Use the same orthogonal change of coordinates on $G$ and on both
+matrix indices to diagonalise $S$. This preserves the Gaussian law
+and the tensor symmetries. Write $S=\operatorname{diag}(s_j)$ and
+$I=\{j:s_j>0\}$. Since $L_{aj}=\sum_p T_{ajp}G_p$,
 \[
- v=\tr S^2,\qquad t=\E\tr L^4,\qquad
- B_{ij,kl}=\sum_p T_{ijp}T_{klp},\qquad
- Q=\sum_{i,j,k,l} B_{ij,kl}B_{ik,jl}.
+          \sum_{a,p}T_{ajp}T_{aip}=\delta_{ij}s_j .
 \]
-Each of the three pairings of $B$ has squared norm $v$ and any two
-different pairings have inner product $Q$, by symmetry of $T$.
-Let $U=L^2-S$ and let $W$ have the fully symmetrised coefficient tensor
-of $U$. In indices,
-\begin{align*}
- U_{ij}&=\tfrac12\sum_{k,l}(B_{ik,jl}+B_{il,jk}):G_kG_l:,\\
- W_{ij}&=\tfrac13\sum_{k,l}(B_{ij,kl}+B_{ik,jl}+B_{il,jk}):G_kG_l: .
-\end{align*}
-The second-chaos isometry gives $\|U\|_2^2=v+Q=t-v$ and hence
-\begin{equation}\label{eq:W}
- w:=\|W\|_2^2=\tfrac23(v+2Q)=\tfrac43(t-\tfrac32v).
+If $j\notin I$, every entry of $T$ with an index $j$ vanishes by symmetry.
+The result is immediate if $I$ is empty.
+
+For a single column write $(P,Q)_{[j]}=\E\sum_i P_{ij}Q_{ij}$ and
+$\|P\|_{[j]}^2=(P,P)_{[j]}$. Weight the columns by setting
+$\|P\|_*^2=\sum_{j\in I}\|P\|_{[j]}^2/s_j$.
+Put $U=L^2-S$ and $C=((J-L)L)_2$. By orthogonality $\E JL=S$,
+and the second projection of $JL$ is $U+C$. Pointwise contraction
+and orthogonality in each column give
+\begin{equation}\label{eq:projection}
+ \rank S=\|L\|_*^2\ge\|JL\|_*^2\ge
+ \|S\|_*^2+\|U+C\|_*^2=\tr S+\|U+C\|_*^2 .
 \end{equation}
 
-The useful cancellation is
-\begin{equation}\label{eq:cancel}
- C=(J-L)L,\qquad (C,L^2)=(C,U)=(C,W).
+\emph{A fixed column.}
+Fix $j\in I$. Set $B_{ij,kl}=\sum_p T_{ijp}T_{klp}$ and regard
+\[
+ B_1=B_{ij,kl},\qquad B_2=B_{ik,jl},\qquad B_3=B_{il,jk}
+\]
+as arrays in $i,k,l$. Permuting these three indices permutes the
+three arrays in all possible ways. Their common squared norm is
+$b_j=\sum_{i,p}s_pT_{ijp}^2$, by first summing $B_1^2$ over $k,l$.
+Let $d_j$ be the common inner product of two distinct pairings.
+The coefficients of $:G_kG_l:$ in $U_{ij}$ are $(B_2+B_3)/2$.
+Let $W_{ij}$ have coefficients $(B_1+B_2+B_3)/3$. The second-degree
+isometry gives
+\begin{equation}\label{eq:pairings}
+ \|U\|_{[j]}^2=b_j+d_j,\qquad
+ \|W\|_{[j]}^2=\tfrac23(b_j+2d_j),\qquad
+ \|U\|_{[j]}^2-\tfrac34\|W\|_{[j]}^2=\tfrac12 b_j .
 \end{equation}
-Indeed $\E C=0$ by orthogonality. When pairing $J-L$ with $UL$
-or $WL$, their linear components drop out. Only $J_3$ remains.
-In the ordered-index convention the coefficient tensor of $C_2$ satisfies
-\[
- \frac{1}{2!}\E\big[C_{ij}:G_kG_l:\big]=3\sum_{a,p}D_{iaklp}T_{ajp}.
-\]
-This expression is symmetric in $i,k,l$.
-Permuting these three indices interchanges all three pairings of $B$
-while fixing $j$. This proves \eqref{eq:cancel}.
 
-Put $Z=(WL)_3$. By orthogonality and cyclicity of the trace,
-\[
- (C,W)=(J_3,Z),\qquad \|Z\|_2^2\le3w .
-\]
-For the bound write $W=I_2(P)$. Before symmetrisation
-the cubic coefficient of $WL$ is $\sum_j P_{ij,kl}T_{jap}$ with free
-indices $i,a,k,l,p$. The map $z\mapsto\sum_j z_j T_{jap}$ into matrices
-indexed by $a,p$ has Gram matrix $S\preceq I$. Symmetrising $k,l,p$
-does not increase the norm. Thus $\|Z\|_2^2\le 3!\|P\|_{\HS}^2=3w$.
+The coefficient of $:G_kG_l:$ in $C_{ij}$ is
+\begin{equation}\label{eq:coefficient}
+ \frac{1}{2!}\E[C_{ij}:G_kG_l:]=3\sum_{a,p}D_{iaklp}T_{ajp}.
+\end{equation}
+Indeed, in pairing $J-L$ with $G_p:G_kG_l:$ the two linear terms
+vanish. The cubic term contributes $3!D_{iaklp}$. The right-hand side
+of \eqref{eq:coefficient} is symmetric in $i,k,l$, so $(C,U)_{[j]}=(C,W)_{[j]}$
+with $j$ still fixed. Completing a square in \eqref{eq:pairings} gives
+\begin{equation}\label{eq:square}
+ \|U+C\|_{[j]}^2=\tfrac12 b_j-\tfrac13\|C\|_{[j]}^2
+                   +\tfrac34\|W+\tfrac43 C\|_{[j]}^2 .
+\end{equation}
 
-The conclusion follows from an exact sum of squares. Expand $JL=L^2+C$
-and use \eqref{eq:W} and \eqref{eq:cancel} to get
-\begin{align*}
- \tr S+\|J_3\|_2^2-\tfrac32v
- &= \big(\tr S-\|JL\|_2^2\big)
-   +\|C+\tfrac34 W\|_2^2 \\
- &\quad+\|J_3+\tfrac14 Z\|_2^2
-   +\tfrac1{16}(3w-\|Z\|_2^2).
-\end{align*}
-The first term is nonnegative by pointwise contraction. The two
-cross terms add up to $2(C,L^2)$ and the pure $W$ terms contribute
-$3w/4=t-3v/2$. This proves the lemma.
+\emph{Summing the columns.}
+The arrays $(T_{ajp}/\sqrt{s_j})_{a,p}$, $j\in I$, are orthonormal.
+For each $i,k,l$ apply Bessel's inequality to $(D_{iaklp})_{a,p}$.
+Using \eqref{eq:coefficient} and the two Hermite isometries yields
+\begin{equation}\label{eq:bessel}
+ \|C\|_*^2=18\sum_{i,k,l}\sum_{j\in I}
+ \left(\sum_{a,p}D_{iaklp}\frac{T_{ajp}}{\sqrt{s_j}}\right)^2
+ \le18\|D\|_{\HS}^2=3\|J_3\|_2^2 .
+\end{equation}
+Finally, $\tr S=\sum_{i,j,p}T_{ijp}^2$. Interchanging $j,p$ in the
+sum with weights $s_p/s_j$ and averaging gives
+\begin{equation}\label{eq:weights}
+ \sum_{j\in I}\frac{b_j}{s_j}-\tr S
+   =\frac12\sum_{j,p\in I}\sum_i T_{ijp}^2
+                 \frac{(s_j-s_p)^2}{s_js_p}\ge0.
+\end{equation}
+Equations \eqref{eq:square}--\eqref{eq:weights} give
+$\|U+C\|_*^2\ge\tfrac12\tr S-\|J_3\|_2^2$.
+Substitution in \eqref{eq:projection} proves \eqref{eq:key}.
 \end{proof}
 
 \section{A common cone and its reflection}
@@ -152,7 +166,7 @@ $2R_0^2=\sum_{i,j}\lambda_i\lambda_j|v_i-v_j|^2\le1$.
 Take a finite $\epsilon$-net in this set of size at most
 $(1+2/\epsilon)^n$ by packing, with $0<\epsilon<1/8$.
 Join distinct net points at distance at least $1-4\epsilon$.
-A colouring extends by nearest net point, giving parts of diameter
+A colouring extends by assigning each point to a nearest net point, giving parts of diameter
 at most $1-2\epsilon$. Use separate palettes for intervals of radii
 of length at most $\epsilon$. In an interval starting at $r_0$ replace
 each point $v$ by
@@ -185,17 +199,18 @@ almost everywhere.
 Its Hermite tensors are fully symmetric by Gaussian integration by parts.
 Indeed, pairing a weak derivative with a Wick monomial appends its
 derivative index to the monomial on the undifferentiated side.
-Applying this twice to the potential proves full symmetry. The same
-identity and the Hermite isometry give
+Applying this twice to the potential proves full symmetry. Cutoffs can be
+removed by Gaussian decay since the potential has at most quadratic growth
+and its gradient grows at most linearly. The same identity and the Hermite isometry give
 \[
  h+\sum_{j\ge1}a_{2j}=1,\qquad
  N^{-1}\|J_{2j-1}\|_2^2=2j a_{2j},\qquad
  \sum_{j\ge1}2j a_{2j}\le1 .
 \]
-Thus $h\ge1/2$. Put $m=N^{-1}\tr S=2a_2$. Lemma~\ref{lem:key} and
-$\tr S^2/N\ge m^2$ give, for all $u\in\R$,
-\begin{equation}\label{eq:tangent}
- 4a_4\ge\tfrac32m^2-m\ge(3u-1)m-\tfrac32u^2 .
+Thus $h\ge1/2$. Since $\tr S/N=2a_2$ and $\|J_3\|_2^2/N=4a_4$,
+Lemma~\ref{lem:key} gives
+\begin{equation}\label{eq:energy}
+                    3a_2-4a_4\le\rank S/N\le1 .
 \end{equation}
 
 \section{The transport and the colouring}
@@ -237,19 +252,26 @@ length $(2w-1)/w+O(r_*)$, so $w\ge1/2-O(r_*)$.
 For each fixed vertex, with probability $1-o(1)$ the components of $H(G)$
 along these two unit vectors and of $T_0(G)$ along $x$ are bounded in
 absolute value by $N^{1/4}$, and $|H(G)|\le\sqrt{NQ_0}+N^{1/4}$.
-These bounds follow from the Gaussian Poincaré inequality and the
-dimension-free Lipschitz constants. They hold uniformly in the choice
-of vertex in the sense of a uniform bound on the failure probability.
-Since $K_\rho(G)\cdot y\ge0$, on that event every neighbour satisfies
+Indeed $\operatorname{Lip}(F)\le1/\sigma$ and
+$\operatorname{Lip}(K_\rho)\le2\rho$. Gaussian Poincaré bounds each of
+the four variances by a constant, and $\E|H(G)|\le\sqrt{NQ_0}$.
+The failure probability is $O(N^{-1/2})$ uniformly in the fixed vertex.
+Since $T_0=H+\beta\mu-\beta K_\rho$ and $K_\rho(G)\cdot y\ge0$,
+on that event every neighbour satisfies
 \[
  \frac{T_0(G)\cdot y}{\sqrt N}\le
  \sqrt{\frac{(2w-1)_+Q_0}{w}}+\beta\sqrt{h(1-w)}
        +O(\sqrt{r_*}+N^{-1/4}).
 \]
 Let $S_0$ denote the sum of the two leading terms. For sufficiently large
-fixed $C$, the random vector
-$Y=T_0(G)+(S_0+C(\sqrt{r_*}+N^{-1/4}))\sqrt N\,z$
-belongs to $K_x$ with probability $1-o(1)$. Its normalised second moment is
+fixed $C$, put
+\[
+ Y=T_0(G)+(S_0+C(\sqrt{r_*}+N^{-1/4}))\sqrt N\,z .
+\]
+We have $T_0(G)\cdot(x-y)/\sqrt N\ge -S_0-O(\sqrt{r_*}+N^{-1/4})$
+on the same event, uniformly over the neighbours. As $S_0$ is bounded
+and $z\cdot(x-y)=1+O(r_*)$, the shift gives $Y\in K_x$ with probability
+$1-o(1)$. Its normalised second moment is
 \[
  \frac{\E|Y|^2}{N}
  =1+s^2V+\left(\sqrt{(2w-1)_+ Q_0}+\beta\sqrt{hw(1-w)}\right)^2
@@ -295,8 +317,8 @@ the widths to zero gives the upper base $C_*$.
 Use the following exact parameters.
 \[
 \begin{array}{rrrr}
-\beta=0.78425 &\rho=0.85092 &s=0.1259 &\sigma=0.72522\\
-\zeta=0.67317 & T=1.34065 &\omega=0.012445 &u=0.7967 .
+\beta=0.78434 &\rho=0.852055 &s=0.12633 &\sigma=0.72272\\
+\zeta=0.67123 & T=1.34015 &\omega=0.012053 . &
 \end{array}
 \]
 Put $x_0=s^2/\sigma^2$ and
@@ -310,26 +332,36 @@ at $T$, with $h=1-\sum a_{2j}$, gives
  d_j=\frac{s^2\sigma^{4j-4}+A(s\sigma^{2j-2}-\beta\rho^{2j})^2-B\beta^2}{T}
  +2jc_+\sigma^{4j-4}.
 \]
-Direct rational substitution gives $2\omega(3u-1)-d_1>10^{-6}$ and
-$-4\omega-d_2>10^{-6}$. For $j\ge3$ drop the nonpositive cross term and
+Direct rational substitution gives $3\omega-d_1>1.5\cdot10^{-6}$ and
+$-4\omega-d_2>2\cdot10^{-6}$. For $j\ge3$ drop the nonpositive cross term and
 use $4\sigma^4<3$ to obtain
 \[
  d_j\le\frac{(1+A)s^2\sigma^8+A\beta^2\rho^{12}-B\beta^2}{T}
-            +6c_+\sigma^8<-0.086 .
+            +6c_+\sigma^8<-0.084 .
 \]
-By \eqref{eq:tangent}, the series is at most $3\omega u^2/2$.
-Writing $q=M_0/T-1+3\omega u^2/2$, we have $0<q<1$ and
+By \eqref{eq:energy} the series is at most
+$\omega(3a_2-4a_4)\le\omega$. Set $q=M_0/T-1+\omega$ and
+$C_*=\sqrt{T e^q}$. Then $\log M+cW_0\le2\log C_*$, $0<q<1$ and
 \[
  C_*^2=T e^q\le T\left(1+q+\frac{q^2}{2(1-q/3)}\right)
- <1.16572^2-0.0000075 .
+ <1.16544^2-0.0000027 .
 \]
 The exponential estimate uses the successive term ratios starting at
-the quadratic term. All rational comparisons can be reproduced by
-\texttt{python3 -B scripts/verify.py}. This proves the theorem.
+the quadratic term. In particular, for fixed sufficiently small
+$\epsilon,\eta$ the colouring in Section~3 gives
+\[
+ \limsup_{n\to\infty} b(n)^{1/n}
+       \le C_* \exp\!\big(O(\sqrt{\epsilon+\eta})\big).
+\]
+The implicit constant depends only on the transport parameters. Letting
+both widths tend to zero proves Theorem~\ref{thm:main}.
 
 \paragraph{Scope of the checks.}
 The scripts \texttt{verify.py} and \texttt{crosscheck.py} check the
-certificate using rational arithmetic. The scripts \texttt{tensors.py}
+certificate using rational arithmetic. The first reads the seven parameters
+from this source file. To reproduce the comparisons, run
+\mbox{\texttt{python3 -B scripts/verify.py}} in the manuscript directory.
+The scripts \texttt{tensors.py}
 and \texttt{fields.py} test finite instances of the identities in
 Lemma~\ref{lem:key}. These tests do not establish the analytic argument.
 
