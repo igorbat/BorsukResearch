@@ -6,6 +6,8 @@ work/
 *.txt.tmp
 *.log
 __pycache__/
+/asymptotic/*.aux
+/asymptotic/*.out
 /upper_bounds/*.aux
 /upper_bounds/*.out
 

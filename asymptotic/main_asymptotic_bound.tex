@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,urlcolor=MidnightBlue,linkcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={A Hessian inequality for the exponential bound on Borsuk's partition number},
+            pdfauthor={Igor Batmanov}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Borsuk's partition problem}}
+\fancyhead[R]{\small Igor Batmanov}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Id}{\mathrm{Id}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{\textbf{A Hessian inequality for the exponential bound\\ on Borsuk's partition number}}
+\author{Igor Batmanov}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $J$ be a weak Hessian with operator norm at most one almost everywhere.
+Let $L$ and $J_3$ be its first and third Hermite components under standard
+Gaussian measure and put $S=\E L^2$.
+We obtain $\frac32\tr S^2\le\tr S+\E\|J_3\|_{\HS}^2$ by retaining a
+quadratic component of $(J-L)L$. With the common self-dual cone and
+Gaussian transport of the AI-originated note \cite{AI}, this gives an
+exponential upper bound below $1.16572$ for Borsuk's partition problem.
+The proof uses the elementary logarithmic Jacobian estimate.
+\end{abstract}
+
+\begin{theorem}
+Let $b(n)$ be the least number of sets of strictly smaller diameter
+sufficient to partition every bounded set of positive diameter in $\R^n$.
+Then
+\[
+             \limsup_{n\to\infty} b(n)^{1/n}<1.16572 .
+\]
+\end{theorem}
+
+The main step is Lemma~\ref{lem:key}. The Gaussian proposal, the reduction
+to a common latitude and the entropy argument come from \cite[Sections 2
+and 5]{AI}, which reports a bound below $1.166374$ and is labelled
+unverified by its curator. The tensor pairings and norm estimate below
+build on \cite[equations (4)--(5) and Lemma 3.1]{AI}.
+We give the steps needed here in full. Each radial shell has one cone
+common to all its vertices. The conclusion concerns partitions only
+and gives no corresponding bound for illumination or for arbitrary
+positive polars.
+
+\section{The Hessian estimate}
+Use a standard Gaussian vector $G$ in $\R^N$. For matrix fields write
+\[
+ (P,Q)=\E\tr(P^{\mathsf T}Q),\qquad \|P\|_2^2=(P,P).
+\]
+Write $P_j$ for the orthogonal Hermite projection of degree $j$.
+For a tensor $C$ symmetric in its last $j$ indices, $I_j(C)$ denotes its
+contraction against the order-$j$ Wick tensor of $G$. In particular
+$:G_iG_j:=G_iG_j-\delta_{ij}$ and $\|I_j(C)\|_2^2=j!\|C\|_{\HS}^2$.
+All index sums are over ordered indices.
+
+\begin{lemma}\label{lem:key}
+Let $J$ be a symmetric matrix field with $\|J\|_{\rm op}\le1$ almost
+everywhere. Suppose its first and third Hermite coefficients
+$J_1=I_1(T)$ and $J_3=I_3(D)$ are fully symmetric in all three and
+all five indices, respectively. With $L=J_1$ and $S=\E L^2$,
+\begin{equation}\label{eq:key}
+ \frac32\tr S^2\le\tr S+\|J_3\|_2^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $L=\sum_i G_i A_i$ with $(A_i)_{jk}=T_{ijk}$. For any $z$,
+$\E|Lz|^2\le\E|Jz|^2\le|z|^2$, so $S=\sum_i A_i^2\preceq I$.
+For the moment use unnormalised traces. Define
+\[
+ v=\tr S^2,\qquad t=\E\tr L^4,\qquad
+ B_{ij,kl}=\sum_p T_{ijp}T_{klp},\qquad
+ Q=\sum_{i,j,k,l} B_{ij,kl}B_{ik,jl}.
+\]
+Each of the three pairings of $B$ has squared norm $v$ and any two
+different pairings have inner product $Q$, by symmetry of $T$.
+Let $U=L^2-S$ and let $W$ have the fully symmetrised coefficient tensor
+of $U$. In indices,
+\begin{align*}
+ U_{ij}&=\tfrac12\sum_{k,l}(B_{ik,jl}+B_{il,jk}):G_kG_l:,\\
+ W_{ij}&=\tfrac13\sum_{k,l}(B_{ij,kl}+B_{ik,jl}+B_{il,jk}):G_kG_l: .
+\end{align*}
+The second-chaos isometry gives $\|U\|_2^2=v+Q=t-v$ and hence
+\begin{equation}\label{eq:W}
+ w:=\|W\|_2^2=\tfrac23(v+2Q)=\tfrac43(t-\tfrac32v).
+\end{equation}
+
+The useful cancellation is
+\begin{equation}\label{eq:cancel}
+ C=(J-L)L,\qquad (C,L^2)=(C,U)=(C,W).
+\end{equation}
+Indeed $\E C=0$ by orthogonality. When pairing $J-L$ with $UL$
+or $WL$, their linear components drop out. Only $J_3$ remains.
+In the ordered-index convention the coefficient tensor of $C_2$ satisfies
+\[
+ \frac{1}{2!}\E\big[C_{ij}:G_kG_l:\big]=3\sum_{a,p}D_{iaklp}T_{ajp}.
+\]
+This expression is symmetric in $i,k,l$.
+Permuting these three indices interchanges all three pairings of $B$
+while fixing $j$. This proves \eqref{eq:cancel}.
+
+Put $Z=(WL)_3$. By orthogonality and cyclicity of the trace,
+\[
+ (C,W)=(J_3,Z),\qquad \|Z\|_2^2\le3w .
+\]
+For the bound write $W=I_2(P)$. Before symmetrisation
+the cubic coefficient of $WL$ is $\sum_j P_{ij,kl}T_{jap}$ with free
+indices $i,a,k,l,p$. The map $z\mapsto\sum_j z_j T_{jap}$ into matrices
+indexed by $a,p$ has Gram matrix $S\preceq I$. Symmetrising $k,l,p$
+does not increase the norm. Thus $\|Z\|_2^2\le 3!\|P\|_{\HS}^2=3w$.
+
+The conclusion follows from an exact sum of squares. Expand $JL=L^2+C$
+and use \eqref{eq:W} and \eqref{eq:cancel} to get
+\begin{align*}
+ \tr S+\|J_3\|_2^2-\tfrac32v
+ &= \big(\tr S-\|JL\|_2^2\big)
+   +\|C+\tfrac34 W\|_2^2 \\
+ &\quad+\|J_3+\tfrac14 Z\|_2^2
+   +\tfrac1{16}(3w-\|Z\|_2^2).
+\end{align*}
+The first term is nonnegative by pointwise contraction. The two
+cross terms add up to $2(C,L^2)$ and the pure $W$ terms contribute
+$3w/4=t-3v/2$. This proves the lemma.
+\end{proof}
+
+\section{A common cone and its reflection}
+
+Scale the compact closure of the given set to diameter one and centre
+a minimum enclosing ball at the origin. Its radius satisfies $R_0^2\le1/2$.
+Indeed, zero is in the convex hull of the contact points (otherwise a
+small translation decreases the radius). For contact points $v_i$ and
+convex weights with $\sum_i\lambda_i v_i=0$ we have
+$2R_0^2=\sum_{i,j}\lambda_i\lambda_j|v_i-v_j|^2\le1$.
+
+Take a finite $\epsilon$-net in this set of size at most
+$(1+2/\epsilon)^n$ by packing, with $0<\epsilon<1/8$.
+Join distinct net points at distance at least $1-4\epsilon$.
+A colouring extends by nearest net point, giving parts of diameter
+at most $1-2\epsilon$. Use separate palettes for intervals of radii
+of length at most $\epsilon$. In an interval starting at $r_0$ replace
+each point $v$ by
+\[
+           x=(v,g)/|(v,g)|,\qquad g=\sqrt{1/2-r_0^2},\qquad N=n+1 .
+\]
+The squared lengths before normalising are in $[1/2,1/2+O(\epsilon)]$.
+By the distance identity the resulting unit vectors have nonnegative
+pairwise products, and adjacent vertices satisfy $0\le x\cdot y\le O(\epsilon)$.
+
+For this shell choose a maximal family $D$ of vectors with nonnegative pairwise
+inner products containing these lifts. It exists by the union-of-chains argument and
+equals its positive dual $D^*=\{u:u\cdot v\ge0 \text{ for all }v\in D\}$,
+since any vector in the dual can be added. In particular $D=D^*$ is a
+closed convex cone. For metric projection $P_D$ set $R=2P_D-\Id$.
+The projection inequalities give
+$z=P_Dz-P_D(-z)$ with orthogonal terms. Thus $R$ is even,
+$|R(z)|=|z|$, and $R(z)\pm z\in D$. Adding the two projection inequalities
+at different points gives
+$|P_Dz-P_Dw|^2\le(z-w)\cdot(P_Dz-P_Dw)$, so $R$ is $1$-Lipschitz.
+It is the gradient of the $C^{1,1}$ potential $|P_D z|^2-|z|^2/2$.
+
+Put $\mu=\E R(G)$ and $h=|\mu|^2/N$. Write
+\[
+ R=\mu+\sum_{j\ge1} R_{2j},\qquad
+ a_{2j}=N^{-1}\E |R_{2j}|^2,\qquad J=DR .
+\]
+The weak Hessian $J$ of this potential is an odd symmetric contraction
+almost everywhere.
+Its Hermite tensors are fully symmetric by Gaussian integration by parts.
+Indeed, pairing a weak derivative with a Wick monomial appends its
+derivative index to the monomial on the undifferentiated side.
+Applying this twice to the potential proves full symmetry. The same
+identity and the Hermite isometry give
+\[
+ h+\sum_{j\ge1}a_{2j}=1,\qquad
+ N^{-1}\|J_{2j-1}\|_2^2=2j a_{2j},\qquad
+ \sum_{j\ge1}2j a_{2j}\le1 .
+\]
+Thus $h\ge1/2$. Put $m=N^{-1}\tr S=2a_2$. Lemma~\ref{lem:key} and
+$\tr S^2/N\ge m^2$ give, for all $u\in\R$,
+\begin{equation}\label{eq:tangent}
+ 4a_4\ge\tfrac32m^2-m\ge(3u-1)m-\tfrac32u^2 .
+\end{equation}
+
+\section{The transport and the colouring}
+
+Take $\epsilon,\eta>0$ with $\epsilon+\eta$ sufficiently small.
+Within this shell let $f=\mu/|\mu|\in D$ and use separate palettes for
+intervals of length $\eta$ in $\alpha=x\cdot f\in[0,1]$. For each vertex
+$x$ let $K_x$ consist of the directions $v$ with $v\cdot(x-y)>0$ for all
+its neighbours in the part. A direction selects an independent set of
+vertices by membership in $K_x$.
+
+For $0<r<1$ define $P_r R(z)=\E R(rz+\sqrt{1-r^2}\,G')$ with an independent
+standard Gaussian $G'$. This averaging multiplies Hermite degree $j$
+by $r^j$, as follows from the Gaussian exponential generating function.
+For $0<s<\sigma<1$, $0<\rho<1$ and $\beta>0$ put
+\[
+ F=\sigma^{-2}(P_\sigma R-\mu),\quad T_0(z)=z-s F(z),\quad
+ K_\rho(z)=P_\rho R(z)-\rho z\in D,\quad H=T_0+\beta(K_\rho-\mu).
+\]
+The last cone membership follows by averaging $R(w)-w\in D$.
+Use the notation
+\begin{align*}
+ V&=\sum_{j\ge1}\sigma^{4j-4}a_{2j},&
+ W_0&=\sum_{j\ge1}2j\sigma^{4j-4}a_{2j},\\
+ U_0&=\sum_{j\ge1}(s\sigma^{2j-2}-\beta\rho^{2j})^2 a_{2j},&
+ Q_0&=(1-\beta\rho)^2+U_0 .
+\end{align*}
+Both $T_0(G)$ and $H(G)$ are centred. Their mean squared lengths divided
+by $N$ are $1+s^2V$ and $Q_0$, respectively, by orthogonality.
+
+\newpage
+Consider a nonisolated vertex $x$ and write $w=1-\alpha^2$, $z=x-\alpha f$.
+For a neighbour $y$ put $r_*=\epsilon+\eta$. Then
+$z\cdot(x-y)=1+O(r_*)$ and $z\cdot y=-\alpha^2+O(r_*)$.
+In particular $\sqrt w\ge 1/2-O(r_*)$ by the first relation.
+Removing the components of $y$ along $f$ and $z/\sqrt w$ leaves squared
+length $(2w-1)/w+O(r_*)$, so $w\ge1/2-O(r_*)$.
+
+For each fixed vertex, with probability $1-o(1)$ the components of $H(G)$
+along these two unit vectors and of $T_0(G)$ along $x$ are bounded in
+absolute value by $N^{1/4}$, and $|H(G)|\le\sqrt{NQ_0}+N^{1/4}$.
+These bounds follow from the Gaussian Poincaré inequality and the
+dimension-free Lipschitz constants. They hold uniformly in the choice
+of vertex in the sense of a uniform bound on the failure probability.
+Since $K_\rho(G)\cdot y\ge0$, on that event every neighbour satisfies
+\[
+ \frac{T_0(G)\cdot y}{\sqrt N}\le
+ \sqrt{\frac{(2w-1)_+Q_0}{w}}+\beta\sqrt{h(1-w)}
+       +O(\sqrt{r_*}+N^{-1/4}).
+\]
+Let $S_0$ denote the sum of the two leading terms. For sufficiently large
+fixed $C$, the random vector
+$Y=T_0(G)+(S_0+C(\sqrt{r_*}+N^{-1/4}))\sqrt N\,z$
+belongs to $K_x$ with probability $1-o(1)$. Its normalised second moment is
+\[
+ \frac{\E|Y|^2}{N}
+ =1+s^2V+\left(\sqrt{(2w-1)_+ Q_0}+\beta\sqrt{hw(1-w)}\right)^2
+    +O(\sqrt{r_*}+N^{-1/4}).
+\]
+For $0<\zeta\le1$ set $A=(1+\zeta^2)/(2\zeta)$ and $B=(1+\zeta^2)/4$.
+With $\tau=(2w-1)_+$ we have $4w(1-w)\le1-\tau^2$. The inequality
+$\tau/A+(1-\tau^2)/(4B)=1-(\tau-\zeta)^2/(1+\zeta^2)\le1$
+and Cauchy--Schwarz bound the main term by
+\[
+ M=1+s^2 V+A Q_0+B\beta^2 h.
+\]
+
+The derivative of $F$ is odd, symmetric and bounded in operator norm by
+$1/\sigma$. Thus $T_0$ is an invertible smooth map by the contraction
+principle and the inverse function theorem. Pairing $G$ and $-G$ gives
+\[
+ \E\log\det DT_0(G)
+ =\tfrac12\E\tr\log(I-s^2 DF(G)^2)\ge-\tfrac12 N c W_0,\qquad
+ c=-\sigma^2\log(1-s^2/\sigma^2).
+\]
+Here we used the chord bound for the concave logarithm and
+$\E\|DF\|_{\HS}^2=N W_0$. Let $\nu$ be the law of $Y$ rescaled to have
+second moment $N$, and $\gamma_N$ standard Gaussian measure.
+Change of variables in relative entropy gives
+\[
+ D(\nu\Vert\gamma_N)=\tfrac N2\log(\E |Y|^2/N)-\E\log\det DT_0(G)
+ \le\tfrac N2\big(\log M+cW_0+O(\sqrt{r_*}+N^{-1/4})\big).
+\]
+Rescaling preserves membership in $K_x$. By the binary entropy bound,
+$\nu(K_x)\log(1/\gamma_N(K_x))\le D(\nu\Vert\gamma_N)+\log 2$.
+If $\log M+cW_0\le2\log C_*$ uniformly, the minimum Gaussian mass
+$p$ of the cones in the part is at least
+$\exp(-N(\log C_*+O(\sqrt{r_*})+o(1)))$. This also holds at isolated
+vertices. For $l$ vertices, $\lceil(1+\log l)/p\rceil$ independent
+Gaussian samples suffice by the union bound. Assign each vertex to its
+first successful sample. For fixed widths the number of palettes is
+bounded and $\log l=O_\epsilon(n)$. Taking $n$ to infinity and then
+the widths to zero gives the upper base $C_*$.
+
+\newpage
+\section{A rational certificate}
+Use the following exact parameters.
+\[
+\begin{array}{rrrr}
+\beta=0.78425 &\rho=0.85092 &s=0.1259 &\sigma=0.72522\\
+\zeta=0.67317 & T=1.34065 &\omega=0.012445 &u=0.7967 .
+\end{array}
+\]
+Put $x_0=s^2/\sigma^2$ and
+$c_+=\sigma^2(\sum_{i=1}^5 x_0^i/i+x_0^6/(6(1-x_0)))\ge c$.
+Set $M_0=1+A(1-\beta\rho)^2+B\beta^2$. The tangent bound for $\log M$
+at $T$, with $h=1-\sum a_{2j}$, gives
+\[
+ \log M+cW_0\le \log T+M_0/T-1+\sum_{j\ge1}d_j a_{2j},
+\]
+\[
+ d_j=\frac{s^2\sigma^{4j-4}+A(s\sigma^{2j-2}-\beta\rho^{2j})^2-B\beta^2}{T}
+ +2jc_+\sigma^{4j-4}.
+\]
+Direct rational substitution gives $2\omega(3u-1)-d_1>10^{-6}$ and
+$-4\omega-d_2>10^{-6}$. For $j\ge3$ drop the nonpositive cross term and
+use $4\sigma^4<3$ to obtain
+\[
+ d_j\le\frac{(1+A)s^2\sigma^8+A\beta^2\rho^{12}-B\beta^2}{T}
+            +6c_+\sigma^8<-0.086 .
+\]
+By \eqref{eq:tangent}, the series is at most $3\omega u^2/2$.
+Writing $q=M_0/T-1+3\omega u^2/2$, we have $0<q<1$ and
+\[
+ C_*^2=T e^q\le T\left(1+q+\frac{q^2}{2(1-q/3)}\right)
+ <1.16572^2-0.0000075 .
+\]
+The exponential estimate uses the successive term ratios starting at
+the quadratic term. All rational comparisons can be reproduced by
+\texttt{python3 -B scripts/verify.py}. This proves the theorem.
+
+\paragraph{Scope of the checks.}
+The scripts \texttt{verify.py} and \texttt{crosscheck.py} check the
+certificate using rational arithmetic. The scripts \texttt{tensors.py}
+and \texttt{fields.py} test finite instances of the identities in
+Lemma~\ref{lem:key}. These tests do not establish the analytic argument.
+
+\paragraph{AI assistance.}
+OpenAI Codex was used to develop and check the argument, write and run
+the verification scripts, and draft and edit the manuscript.
+
+\begin{thebibliography}{1}
+\bibitem{AI} \emph{An improved upper bound for Borsuk's partition question}.
+AI-originated mathematical notes, curated by Andriy Prymak,
+version 2610-02v1, October 6, 2026.
+\url{https://prymak.net/aiomn/2610-02v1.pdf}.
+\end{thebibliography}
+\end{document}
