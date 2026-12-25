@@ -1,6 +1,6 @@
 # Asymptotic upper bound for Borsuk's partition number
 
-[Borsuk Research](../README.md) · [Manuscript (PDF)](main_asymptotic_bound.pdf) · [LaTeX source](main_asymptotic_bound.tex)
+[Borsuk Research](../README.md) · [Manuscript (version 2, PDF)](main_asymptotic_bound.pdf) · [LaTeX source](main_asymptotic_bound.tex)
 
 Igor Batmanov, *A Hessian inequality for the exponential bound on Borsuk's partition number*.
 
@@ -9,24 +9,45 @@ sufficient to partition every bounded set of positive diameter in
 $\mathbb{R}^n$. Theorem 1 gives
 
 $$
-\limsup_{n\to\infty} b(n)^{1/n}<1.16572.
+\limsup_{n\to\infty} b(n)^{1/n}<1.165102.
 $$
 
-This improves the exponential base of $2^{1/4}$ in Section 8 of
+The first version gave $1.16572$. Version 2 retains the fourth Hermite
+projection in the Hessian estimate and uses a fourth-moment bound for
+the Jacobian of the Gaussian transport. The certificate in Section 5
+gives the slightly sharper bound $C_*<1.1651014$.
+
+For individual dimensions and the separate illumination problem, see
 [Upper Bounds for Borsuk Numbers in Dimensions 9 to 32](../upper_bounds/README.md).
-The improvement applies to the partition problem. The earlier manuscript
-also treats illumination and gives explicit bounds for individual dimensions.
 
 ## Argument
 
-Lemma 1 relates the first and third Hermite components of a contractive
-Hessian. The proof keeps the quadratic component of a matrix product
-and writes the gap in the inequality as a sum of nonnegative terms.
+Let $J$ be a contractive Hessian, let $J_k$ denote its Gaussian Hermite
+component of degree $k$, and put $S=\mathbb E[J_1^2]$. Lemma 1 gives
 
-Sections 2 and 3 apply the lemma to the reflection associated with a
-self-dual cone shared by all vertices in one radial shell. The Gaussian
-transport argument builds on [the note curated by Andriy Prymak](https://prymak.net/aiomn/2610-02v1.pdf).
-Section 4 gives exact rational parameters and checks the exponential base.
+$$
+1.49686\,\operatorname{tr} S \le \operatorname{rank} S
++ \frac34\mathbb E\|J_3\|_{\mathrm{HS}}^2
++ \frac13\mathbb E\|J_5\|_{\mathrm{HS}}^2.
+$$
+
+The proof normalises the nonzero columns of $J_1$ in an eigenbasis
+of $S$. The fourth projection of $JJ_1$ receives contributions from
+$J_3$ and $J_5$. Full symmetry of the seven indices of the tensor of
+$J_5$ limits how much cancellation can occur between them.
+
+Section 2 applies the lemma to reflection in a self-dual cone. The
+normalised Hermite energies of the reflection satisfy
+
+$$
+2.99372a_2-3a_4-2a_6\le1.
+$$
+
+Sections 3 and 4 use Gaussian transport and the fourth moment of the
+smoothed Hessian. The construction and the moment estimate build on
+[Sections 2, 5 and 8 of the note curated by Andriy Prymak](https://prymak.net/aiomn/2610-02v1.pdf).
+Section 5 combines the energy constraint with a uniform bound on the
+remaining degrees to obtain the stated base.
 
 ## Verify the calculations
 
@@ -40,10 +61,10 @@ python3 -B scripts/tensors.py
 python3 -B scripts/fields.py
 ```
 
-- [verify.py](scripts/verify.py) reads the eight parameters from the LaTeX source and checks the low-degree coefficients, the uniform tail bound and the final strict inequality using rational arithmetic.
-- [crosscheck.py](scripts/crosscheck.py) uses a separate copy of the parameters, expands the coefficients and checks the final bound again using logarithms. It prints intervals rounded outwards.
-- [tensors.py](scripts/tensors.py) checks the tensor contractions in Lemma 1 on 50 integer examples in dimensions 2 through 6.
-- [fields.py](scripts/fields.py) checks the projections, the cancellation in equation (3) and the sum of squares on 28 two-dimensional matrix fields using exact Gaussian moments.
+- [verify.py](scripts/verify.py) reads the seven parameters from the LaTeX source. It checks the discriminant in Lemma 1, the first three coefficients, the uniform tail bound and the strict squared margin in Section 5 using rational arithmetic.
+- [crosscheck.py](scripts/crosscheck.py) uses a separate copy of the parameters. It computes the kernels by a differential recurrence, expands the coefficients and bounds the base using rational intervals for logarithms.
+- [tensors.py](scripts/tensors.py) tests the quadratic projection and reciprocal weights on 100 symmetric tensor examples in dimensions 2 through 6.
+- [fields.py](scripts/fields.py) computes exact Gaussian moments for 28 two-dimensional matrix fields. It tests the fourth projection bound and the final Hessian estimate on the 14 fields with full tensor symmetry through degree five.
 
 The last two scripts test finite examples. The general proof is in Section 1.
 

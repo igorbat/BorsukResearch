@@ -162,28 +162,67 @@ def test(raw):
     # fully symmetrized coefficient. Differentiate twice and remove its mean.
     quartic = sum(coords[i]*coords[j]*L2[i, j] for i, j in pairs)
     W = comp(matrix(lambda i, j: quartic.diff(i).diff(j)*Q(1, 12)), 2)
-    t, v, w = norm(L2), norm(S), norm(W)
     tr = sum(S[i, i].mean() for i in I)
     check(tr == norm(L), 'trace S')
-    check(norm(U) == t-v and 3*w == 4*t-6*v, '(2)')
+    # Compute the weighted products in the input coordinates. The weight
+    # is the Moore-Penrose inverse of S, including when rank(S) < 2.
+    a, b, c = S[0, 0].mean(), S[0, 1].mean(), S[1, 1].mean()
+    det = a*c - b*b
+    check(det >= 0, 'S positive semidefinite')
+    if det:
+        rank = 2
+        inv = {(0, 0): c/det, (0, 1): -b/det, (1, 0): -b/det, (1, 1): a/det}
+    elif tr:
+        rank = 1
+        inv = matrix(lambda i, j: S[i, j].mean()/tr**2)
+    else:
+        rank = 0
+        inv = matrix(lambda i, j: Q(0))
+
+    def star(A, B):
+        return inner(A, mul(B, inv))
+
+    def sq(A):
+        return star(A, A)
+
     JL = mul(J, L)
-    C = add(JL, L2, -1)
-    check(all(p.mean() == 0 for p in C.values()), 'mean C')
+    C = comp(add(JL, L2, -1), 2)
+    check(comp(JL, 0) == S and comp(JL, 2) == add(U, C), 'projections')
+    check(sq(L) == rank and sq(S) == tr, 'normalisation')
+    fourth = sq(comp(JL, 4))
+    check(rank >= sq(JL) >= tr + sq(add(U, C)) + fourth, 'contraction (2)')
+    mixed = star(L, mul(S, L))
+    check(sq(U) == mixed/2 + 3*sq(W)/4, 'weighted pairings (3)')
     C2 = tensor(C, 2)
     for (i, j, k, l), val in C2.items():
         check(val == 3*sum(D[i, a, k, l, p]*T[a, j, p] for a, p in pairs),
-              'quadratic coefficient and factorial')
-        for a, b, c in permutations((i, k, l)):
-            check(val == C2[a, j, b, c], 'three-position symmetry')
-    Z = comp(mul(W, L), 3)
-    cross = inner(C, W)
-    check(inner(C, L2) == inner(C, U) == cross == inner(J3, Z), '(3), Z')
-    residuals = (tr-norm(JL), norm(add(C, W, Q(3, 4))),
-                 norm(add(J3, Z, Q(1, 4))), (3*w-norm(Z))/16)
-    gap = tr + norm(J3) - Q(3, 2)*v
-    check(min(residuals) >= 0 and sum(residuals) == gap, 'sum of squares')
-    return (noncommuting, cross != 0, C[0, 1] != C[1, 0],
-            Z[0, 1] != Z[1, 0], gap == 0)
+              'quadratic coefficient (4)')
+        for u, v, w in permutations((i, k, l)):
+            check(val == C2[u, j, v, w], 'three-position symmetry')
+    cross = star(C, W)
+    check(star(C, U) == cross, 'weighted cancellation')
+    square = sq(add(W, C, Q(4, 3)))
+    check(sq(add(U, C)) == mixed/2 - sq(C)/3 + 3*square/4, 'weighted square (5)')
+    check(sq(C) <= 3*norm(J3), 'Bessel bound')
+    check(mixed >= tr, 'reciprocal weights (6)')
+    gap = rank + norm(J3) - Q(3, 2)*tr
+    residuals = (rank-sq(JL), sq(JL)-tr-sq(add(U, C))-fourth, fourth,
+                 (mixed-tr)/2, norm(J3)-sq(C)/3, 3*square/4)
+    check(min(residuals) >= 0 and sum(residuals) == gap, 'projection bound (7)')
+
+    # Some perturbations below preserve T and D but violate the extra
+    # symmetry hypothesis of (8). Only apply (8) and (1) when it holds.
+    full = symmetric(tensor(J, 5))
+    if full:
+        J5 = comp(J, 5)
+        # In input coordinates K is the contraction of two slices with S^+.
+        K = matrix(lambda i, j: sum(inv[k, l]*T[i, k, p]*T[p, l, j]
+                                    for k, l, p in product(I, repeat=3)))
+        alpha = inner(J3, mul(K, J3))
+        check(fourth+norm(J5)/3 >= alpha/4, 'fourth projection (8)')
+        check(Q('1.49686')*tr <= rank + Q(3, 4)*norm(J3) + norm(J5)/3,
+              'Hessian estimate (1)')
+    return (noncommuting, cross != 0, b != 0, mixed > tr, rank == 1, gap == 0, full)
 
 
 def main():
@@ -204,7 +243,8 @@ def main():
     results = list(map(test, fields))
     print(len(results), 'exact rational fields passed')
     for name, column in zip(('noncommuting slices', 'nonzero cross',
-                             'nonsymmetric C', 'nonsymmetric Z', 'zero gap'),
+                             'non-diagonal S', 'strict weight gain', 'rank one', 'zero gap',
+                             'full symmetry through degree five'),
                             zip(*results)):
         print(name, sum(column))
         check(any(column), name)
