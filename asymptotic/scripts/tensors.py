@@ -69,10 +69,10 @@ def trial(n, rank, seed):
         check(u2+2*cu+c2 == F(bj, 2)-F(c2, 3)+3*square/4, 'square (5)')
         total += F(c2, s)
         mixed += F(bj, s)
-    check(total <= 3*norm3, 'Bessel (6)')
+    check(total <= 3*norm3, 'Bessel bound')
     gap = sum(F((S[j]-S[p])**2*T[i, j, p]**2, 2*S[j]*S[p])
               for j, p, i in product(range(rank), range(rank), ids))
-    check(mixed-sum(S) == gap, 'reciprocal weights (7)')
+    check(mixed-sum(S) == gap, 'reciprocal weights (6)')
     return len(set(S[:rank])) > 1
 
 

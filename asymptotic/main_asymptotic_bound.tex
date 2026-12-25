@@ -1,5 +1,5 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm]{geometry}
+\usepackage[hmargin=24mm,vmargin=23mm,headsep=18pt,footskip=25pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
 \usepackage[dvipsnames]{xcolor}
@@ -12,7 +12,7 @@
 \fancyhead[R]{\small Igor Batmanov}
 \fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2pt}
 \setlength{\parindent}{1.2em}
 \setlength{\emergencystretch}{2em}
 \newcommand{\E}{\mathbb E}
@@ -23,20 +23,22 @@
 \newcommand{\Id}{\mathrm{Id}}
 \newtheorem{lemma}{Lemma}
 \newtheorem{theorem}{Theorem}
-\title{\textbf{A Hessian inequality for the exponential bound\\ on Borsuk's partition number}}
+\title{\vspace{-1em}\textbf{A Hessian inequality for the exponential bound\\ on Borsuk's partition number}}
 \author{Igor Batmanov}
 \date{\small Version 2}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $J$ be a weak Hessian with operator norm at most one almost everywhere.
-Write $L$ and $J_3$ for its first and third Gaussian Hermite components
-and put $S=\E L^2$. We prove
-$\frac32\tr S\le\rank S+\E\|J_3\|_{\HS}^2$.
-The proof normalises the nonzero columns of $L$ in an eigenbasis of $S$
-and uses the symmetry of a quadratic Hermite coefficient in each column.
-Combined with a common self-dual cone and Gaussian transport, this gives
-an exponential upper bound below $1.16544$ for Borsuk's partition problem.
+For a contractive Hessian $J$ let $J_k$ be its Gaussian Hermite components.
+With $S=\E J_1^2$, we prove
+\[
+ 1.49686\,\tr S\le \rank S+\tfrac34\E\|J_3\|_{\HS}^2
+                            +\tfrac13\E\|J_5\|_{\HS}^2 .
+\]
+We retain the fourth Hermite projection of $JJ_1$. For reflection in a
+self-dual cone, combining this inequality with a fourth-moment estimate
+for the transport Jacobian gives an upper base below $1.165102$ for
+Borsuk's partition problem.
 \end{abstract}
 
 \begin{theorem}\label{thm:main}
@@ -44,22 +46,20 @@ Let $b(n)$ be the least number of parts of strictly smaller diameter
 sufficient to partition every bounded set of positive diameter in $\R^n$.
 Then
 \[
-             \limsup_{n\to\infty} b(n)^{1/n}<1.16544 .
+             \limsup_{n\to\infty} b(n)^{1/n}<1.165102 .
 \]
 \end{theorem}
 
-The Gaussian map, the reduction to a common latitude and the entropy
-argument come from \cite[Sections 2 and 5]{AI}, which reports a bound
-below $1.166374$. The tensor pairings build on
-\cite[equations (4)--(5) and Lemma 3.1]{AI}. We give the argument in full.
-The bound applies to partitions.
+The common latitude, Gaussian transport and entropy argument follow
+\cite[Sections 2 and 5]{AI}, which reports a bound below $1.166374$.
+We use the tensor pairings of \cite[equations (4)--(5)]{AI} and the
+fourth-moment case of \cite[Lemma 8.1]{AI}. We include the proofs
+needed here.
 
-The first version of this paper gave $1.16572$. To see where the
-improvement enters, put $m=\tr S/N$ and $h_3=\|J_3\|_2^2/N$ in
-dimension $N$. The previous estimate gave $h_3\ge 3m^2/2-m$.
-Lemma~\ref{lem:key} gives $h_3\ge 3m/2-1$, a gain of
-$(1-m)(3m/2-1)$ for $2/3<m<1$. Since $m+h_3\le1$ by orthogonality
-and contraction, we also have $m\le4/5$.
+Version 1 gave $1.16572$. An intermediate bound of $1.16544$ used $3a_2-4a_4\le1$ for the normalised
+Hermite energies of a cone reflection. Our additional constraint is
+$2.99372a_2-3a_4-2a_6\le1$. This reduces the penalty on $a_4$ by a quarter. The coefficient of
+$a_6$ in Section~5 is sufficiently negative to absorb the new term.
 
 \section{The Hessian estimate}
 
@@ -71,38 +71,39 @@ order-$j$ Wick tensor of $G$. Thus $:G_kG_l:=G_kG_l-\delta_{kl}$
 and $\|I_j(B)\|_2^2=j!\|B\|_{\HS}^2$. All sums use ordered indices.
 
 \begin{lemma}\label{lem:key}
-Let $J$ be a symmetric matrix field with $\|J\|_{\rm op}\le1$ almost
-everywhere. Suppose $J_1=I_1(T)$ and $J_3=I_3(D)$, where $T$ and $D$
-are fully symmetric in all three and all five indices, respectively.
-With $L=J_1$ and $S=\E L^2$,
+Let $J$ be symmetric with $\|J\|_{\rm op}\le1$ almost everywhere.
+Suppose that $L=J_1=I_1(T)$, $J_3=I_3(D)$ and $J_5=I_5(E)$, with
+$T,D,E$ fully symmetric in all $3,5,7$ indices, respectively.
+Set $S=\E L^2$. Then
 \begin{equation}\label{eq:key}
- \frac32\tr S\le\rank S+\|J_3\|_2^2 .
+ 1.49686\,\tr S\le\rank S+\tfrac34\|J_3\|_2^2+\tfrac13\|J_5\|_2^2 .
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-Use the same orthogonal change of coordinates on $G$ and on both
-matrix indices to diagonalise $S$. This preserves the Gaussian law
-and the tensor symmetries. Write $S=\operatorname{diag}(s_j)$ and
+Throughout this proof let $r=\rank S$, $m=\tr S$, $h_3=\|J_3\|_2^2$
+and $h_5=\|J_5\|_2^2$. We may assume $m>0$.
+Diagonalise $S$ by the same orthogonal change on $G$ and both matrix
+indices, preserving the Gaussian law and the tensor symmetries. Write $S=\operatorname{diag}(s_j)$ and
 $I=\{j:s_j>0\}$. Since $L_{aj}=\sum_p T_{ajp}G_p$,
 \[
           \sum_{a,p}T_{ajp}T_{aip}=\delta_{ij}s_j .
 \]
 If $j\notin I$, every entry of $T$ with an index $j$ vanishes by symmetry.
-The result is immediate if $I$ is empty.
 
+\newpage
+\emph{The second projection.}
 For a single column write $(P,Q)_{[j]}=\E\sum_i P_{ij}Q_{ij}$ and
 $\|P\|_{[j]}^2=(P,P)_{[j]}$. Weight the columns by setting
 $\|P\|_*^2=\sum_{j\in I}\|P\|_{[j]}^2/s_j$.
 Put $U=L^2-S$ and $C=((J-L)L)_2$. By orthogonality $\E JL=S$,
-and the second projection of $JL$ is $U+C$. Pointwise contraction
-and orthogonality in each column give
+and the second projection of $JL$ is $U+C$. Contraction and orthogonality in each column give
 \begin{equation}\label{eq:projection}
- \rank S=\|L\|_*^2\ge\|JL\|_*^2\ge
- \|S\|_*^2+\|U+C\|_*^2=\tr S+\|U+C\|_*^2 .
+ r=\|L\|_*^2\ge\|JL\|_*^2\ge
+ m+\|U+C\|_*^2+\|(JL)_4\|_*^2 ,
 \end{equation}
+since $\|S\|_*^2=m$.
 
-\emph{A fixed column.}
 Fix $j\in I$. Set $B_{ij,kl}=\sum_p T_{ijp}T_{klp}$ and regard
 \[
  B_1=B_{ij,kl},\qquad B_2=B_{ik,jl},\qquad B_3=B_{il,jk}
@@ -112,7 +113,7 @@ three arrays in all possible ways. Their common squared norm is
 $b_j=\sum_{i,p}s_pT_{ijp}^2$, by first summing $B_1^2$ over $k,l$.
 Let $d_j$ be the common inner product of two distinct pairings.
 The coefficients of $:G_kG_l:$ in $U_{ij}$ are $(B_2+B_3)/2$.
-Let $W_{ij}$ have coefficients $(B_1+B_2+B_3)/3$. The second-degree
+Define $W_{ij}$ by the coefficients $P_{ijkl}=(B_1+B_2+B_3)/3$. The second-degree
 isometry gives
 \begin{equation}\label{eq:pairings}
  \|U\|_{[j]}^2=b_j+d_j,\qquad
@@ -133,27 +134,171 @@ with $j$ still fixed. Completing a square in \eqref{eq:pairings} gives
                    +\tfrac34\|W+\tfrac43 C\|_{[j]}^2 .
 \end{equation}
 
-\emph{Summing the columns.}
-The arrays $(T_{ajp}/\sqrt{s_j})_{a,p}$, $j\in I$, are orthonormal.
-For each $i,k,l$ apply Bessel's inequality to $(D_{iaklp})_{a,p}$.
-Using \eqref{eq:coefficient} and the two Hermite isometries yields
-\begin{equation}\label{eq:bessel}
- \|C\|_*^2=18\sum_{i,k,l}\sum_{j\in I}
- \left(\sum_{a,p}D_{iaklp}\frac{T_{ajp}}{\sqrt{s_j}}\right)^2
- \le18\|D\|_{\HS}^2=3\|J_3\|_2^2 .
-\end{equation}
-Finally, $\tr S=\sum_{i,j,p}T_{ijp}^2$. Interchanging $j,p$ in the
-sum with weights $s_p/s_j$ and averaging gives
+Put $b=\sum_{j\in I}b_j/s_j$ and $\Delta=b-m$.
+Interchanging $j,p$ in this sum and averaging gives
 \begin{equation}\label{eq:weights}
- \sum_{j\in I}\frac{b_j}{s_j}-\tr S
-   =\frac12\sum_{j,p\in I}\sum_i T_{ijp}^2
-                 \frac{(s_j-s_p)^2}{s_js_p}\ge0.
+ \Delta=\frac12\sum_{j,p\in I}\sum_i T_{ijp}^2
+                 \frac{(s_j-s_p)^2}{s_js_p}\ge0 .
 \end{equation}
-Equations \eqref{eq:square}--\eqref{eq:weights} give
-$\|U+C\|_*^2\ge\tfrac12\tr S-\|J_3\|_2^2$.
-Substitution in \eqref{eq:projection} proves \eqref{eq:key}.
+Let $A_j=(T_{ajp}/\sqrt{s_j})_{a,p}$ for $j\in I$. These symmetric matrices
+are orthonormal in the Hilbert--Schmidt inner product. Put $D_*=\sqrt6 D$ and
+\[
+ X_{iklj}=\sum_{a,p}(D_*)_{iaklp}(A_j)_{ap},\qquad
+ Y_{iklj}=-\sqrt{3/8}\,P_{ijkl}/\sqrt{s_j} .
+\]
+Squared array norms sum over all ordered indices, with
+$j\in I$ for the column index. The array $X$ gives the coordinates of
+the projection of $D_*$ onto the span of the $A_j$ in the two slots $a,p$.
+Hence $B_0=h_3-\|X\|^2\ge0$. By \eqref{eq:coefficient} the column-normalised
+coefficient of $C$ is $3X/\sqrt6$, so $\|C\|_*^2=3\|X\|^2$ and
+$\tfrac34\|W+\tfrac43 C\|_*^2=4\|X-Y\|^2$. Summing \eqref{eq:square}
+with weights $1/s_j$ and using \eqref{eq:projection} yields
+\begin{equation}\label{eq:budget}
+ g:=r+h_3-\tfrac32m\ge
+ \tfrac12\Delta+B_0+4\|X-Y\|^2+\|(JL)_4\|_*^2 .
+\end{equation}
+In particular $g\ge0$ recovers the intermediate estimate. To reduce the
+coefficient of $h_3$, we will use the last term to control a weighted
+norm of $X$, and the preceding square to compare $X$ with an array
+built from $T$ alone.
+
+\newpage
+\emph{The fourth projection.}
+Put $K=\sum_{j\in I} A_j^2$, and let $K_1$ act on the first tensor
+index $i$. Set $\alpha=\langle D_*,K_1D_*\rangle$. We claim that
+\begin{equation}\label{eq:fourth}
+             \|(JL)_4\|_*^2+\tfrac13 h_5\ge\tfrac14\alpha .
+\end{equation}
+Fix $j\in I$ and divide the column by $\sqrt{s_j}$. Multiplication of a
+fourth-order Wick monomial by a coordinate gives degrees three and five,
+so only $J_3$ and $J_5$ contribute. The coefficient tensor of the
+normalised column is $U_j'+V_j'$, where
+\begin{align*}
+ (U_j')_{iklmp}&=\operatorname{Sym}_{k,l,m,p}
+                       \sum_a D_{iaklm}(A_j)_{ap},\\
+ (V_j')_{iklmp}&=5\sum_{a,b} E_{iaklmpb}(A_j)_{ab}.
+\end{align*}
+Here $\operatorname{Sym}$ averages over permutations. The factor five
+counts the contractions with the five Wick indices of $J_5$. Full
+symmetry of $E$ makes $V_j'$ symmetric in all five free indices,
+including $i$. Applying Bessel's inequality to each array in $a,b$ gives
+\[
+             4!\sum_{j\in I}\|V_j'\|^2\le 24\cdot25\|E\|^2=5h_5 .
+\]
+
+Let $Z_t'$ be the tensor obtained by applying $A_j$ in slot $t$ of $D$.
+By symmetry of $D$ the five tensors have a common squared norm $d$
+and a common inner product $f$ for distinct slots. Then $U_j'$ is the
+average over slots $2$ through $5$. Its full symmetrisation $P_j'$ is
+the average over all five. Thus
+\[
+ \|P_j'\|^2=(d+4f)/5,\qquad
+ \|U_j'\|^2=(d+3f)/4=d/16+(15/16)\|P_j'\|^2 .
+\]
+Since $\langle U_j',V_j'\rangle=\langle P_j',V_j'\rangle$, we get
+\[
+ \|U_j'+V_j'\|^2+\tfrac1{15}\|V_j'\|^2
+       =\tfrac{d}{16}+\tfrac{15}{16}\|P_j'+\tfrac{16}{15}V_j'\|^2 .
+\]
+Summing with factor $4!$ proves \eqref{eq:fourth}, since
+$6\sum_{j\in I}d=\alpha$ by taking the first slot in each column.
+
+\emph{Moving the weights.}
+In each pairing of $P_{ijkl}/\sqrt{s_j}$, move the denominator to the
+summation index. For example, replace $B_{ij,kl}/\sqrt{s_j}$ by
+\[
+       \widetilde B_{ij,kl}=\sum_{p\in I}T_{ijp}T_{klp}/\sqrt{s_p}.
+\]
+Make these three replacements in $Y$, including its factor $-\sqrt{3/8}$,
+and call the result $Z$. Regard $Z$ as a matrix with row index $i$.
+We claim
+\begin{equation}\label{eq:move}
+             \|Y-Z\|^2\le\tfrac38\Delta,\qquad
+             ZZ^{\mathsf T}\preceq\tfrac38 S .
+\end{equation}
+For the first pairing the squared error before the factor $3/8$ is,
+by orthogonality of the slices in $k,l$,
+\[
+ \sum_{i,j,p} T_{ijp}^2\big(\sqrt{s_p/s_j}-1\big)^2
+ =b+m-2\sum_{i,j,p}T_{ijp}^2\sqrt{s_p/s_j}\le b-m ,
+\]
+where $j,p\in I$. The inequality follows by averaging the terms for
+$(j,p)$ and $(p,j)$. Permuting $i,k,l$ proves the same estimate for
+the other pairings. Convexity gives the first part of \eqref{eq:move}.
+
+\newpage
+Each modified pairing has row Gram matrix $S$. For the first,
+orthogonality in $k,l$ cancels the denominators, leaving
+$\sum_{j,p}T_{ijp}T_{i'jp}=S_{ii'}$. The others follow by permuting
+$j,k,l$, since any index outside $I$ gives zero in $T$. Contracting
+the row index with any vector and applying convexity of the squared
+norm proves the second part of \eqref{eq:move}.
+
+\emph{Controlling the inverse.}
+The projection defining $X$ commutes with $K_1$ since it acts on the
+slots $a,p$. Thus $\alpha\ge\langle X,K_1X\rangle$.
+By Cauchy--Schwarz and \eqref{eq:move},
+\[
+ \tfrac14\|X-Z\|^2\le4\|X-Y\|^2+\tfrac4{15}\|Y-Z\|^2
+                 \le4\|X-Y\|^2+\tfrac1{10}\Delta .
+\]
+Combine \eqref{eq:budget} and \eqref{eq:fourth}, and subtract
+$h_3/4=(B_0+\|X\|^2)/4$. This gives
+\[
+ g+\tfrac13 h_5-\tfrac14 h_3\ge
+ \tfrac25\Delta+\tfrac34 B_0+
+ \tfrac14\big(\langle X,K_1X\rangle-2\langle X,Z\rangle+\|Z\|^2\big).
+\]
+The matrix $K$ vanishes on $\ker S$ and is positive definite on the
+support of $S$, since $\sum_{j\in I}s_j A_j^2=S$. The rows of $Z$
+on $\ker S$ vanish, even if those of $X$ do not. Take all inverses
+and matrix functions below on the support of $S$. Minimising in $X$
+there gives a lower bound of $-\tr((K^{-1}-\Id)ZZ^{\mathsf T})$ for the
+parenthesis. Taking the positive part and using \eqref{eq:move} gives
+\begin{equation}\label{eq:inverse}
+ g+\tfrac13 h_5-\tfrac14 h_3
+ \ge \tfrac25\Delta-\tfrac3{32}\tr\big(S(K^{-1}-\Id)_+\big).
+\end{equation}
+
+Define $F_{(j,p),i}=T_{ijp}$ on this support, and let $D_s$ be diagonal
+on the pairs $(j,p)$ with entries $s_j$. Then
+\[
+ F^{\mathsf T}F=S,\qquad F^{\mathsf T}D_s^{-1}F=K,\qquad
+ SK^{-1}S\preceq F^{\mathsf T}D_s F .
+\]
+Indeed, the orthogonal projector onto the range of $D_s^{-1/2}F$ satisfies
+\[
+ D_s^{-1/2}FK^{-1}F^{\mathsf T}D_s^{-1/2}\preceq\Id .
+\]
+Multiplying on the right by $D_s^{1/2}F$ and on the left by its transpose
+gives the claim. By symmetry of $T$,
+\[
+ \tr(SK)=b,\qquad
+ \tr(SK^{-1})\le\tr(S^{-1}F^{\mathsf T}D_s F)
+ =\sum_{i,j,p}T_{ijp}^2\,s_j/s_i=b .
+\]
+In an eigenbasis of $K$ use the diagonal entries of $S$ as weights.
+For an eigenvalue $\lambda>0$ we have
+$|\lambda^{-1}-1|=\sqrt{\lambda^{-1}}\sqrt{\lambda+\lambda^{-1}-2}$.
+Cauchy--Schwarz therefore gives
+\[
+ \tr(S|K^{-1}-\Id|)\le
+ \sqrt{\tr(SK^{-1})\tr\big(S(K+K^{-1}-2\Id)\big)}
+ \le\sqrt{2(m+\Delta)\Delta}.
+\]
+Consequently $\tr(S(K^{-1}-\Id)_+)\le
+(\Delta+\sqrt{2(m+\Delta)\Delta})/2$. Put $u=\Delta/m$, $a=9/2048$,
+$c=2/5-3/64$ and $p=0.00314$. The loss in \eqref{eq:inverse} divided
+by $m$ is at most
+\[
+                   \sqrt{a u(1+u)}-cu<p .
+\]
+Indeed $(p+cu)^2-au(1+u)$ has positive leading coefficient and negative
+discriminant. Substituting $g=r+h_3-3m/2$ and $3/2-p=1.49686$
+proves \eqref{eq:key}.
 \end{proof}
 
+\newpage
 \section{A common cone and its reflection}
 
 Scale the compact closure of the given set to diameter one and centre
@@ -173,9 +318,9 @@ each point $v$ by
 \[
            x=(v,g)/|(v,g)|,\qquad g=\sqrt{1/2-r_0^2},\qquad N=n+1 .
 \]
-The squared lengths before normalising are in $[1/2,1/2+O(\epsilon)]$.
-By the distance identity the resulting unit vectors have nonnegative
-pairwise products, and adjacent vertices satisfy $0\le x\cdot y\le O(\epsilon)$.
+Before normalisation the squared lengths lie in $[1/2,1/2+O(\epsilon)]$.
+The distance identity gives $x\cdot y\ge0$ for all pairs and
+$x\cdot y=O(\epsilon)$ for neighbours.
 
 For this shell choose a maximal family $D$ of vectors with nonnegative pairwise
 inner products containing these lifts. It exists by the union-of-chains argument and
@@ -207,10 +352,12 @@ and its gradient grows at most linearly. The same identity and the Hermite isome
  N^{-1}\|J_{2j-1}\|_2^2=2j a_{2j},\qquad
  \sum_{j\ge1}2j a_{2j}\le1 .
 \]
-Thus $h\ge1/2$. Since $\tr S/N=2a_2$ and $\|J_3\|_2^2/N=4a_4$,
+Thus $h\ge1/2$. Full symmetry holds for all seven indices of the tensor of $J_5$.
+Since $\tr S/N=2a_2$,
+$\|J_3\|_2^2/N=4a_4$ and $\|J_5\|_2^2/N=6a_6$,
 Lemma~\ref{lem:key} gives
 \begin{equation}\label{eq:energy}
-                    3a_2-4a_4\le\rank S/N\le1 .
+                 2.99372a_2-3a_4-2a_6\le\rank S/N\le1 .
 \end{equation}
 
 \section{The transport and the colouring}
@@ -230,18 +377,17 @@ For $0<s<\sigma<1$, $0<\rho<1$ and $\beta>0$ put
  F=\sigma^{-2}(P_\sigma R-\mu),\quad T_0(z)=z-s F(z),\quad
  K_\rho(z)=P_\rho R(z)-\rho z\in D,\quad H=T_0+\beta(K_\rho-\mu).
 \]
-The last cone membership follows by averaging $R(w)-w\in D$.
-Use the notation
-\begin{align*}
- V&=\sum_{j\ge1}\sigma^{4j-4}a_{2j},&
- W_0&=\sum_{j\ge1}2j\sigma^{4j-4}a_{2j},\\
- U_0&=\sum_{j\ge1}(s\sigma^{2j-2}-\beta\rho^{2j})^2 a_{2j},&
- Q_0&=(1-\beta\rho)^2+U_0 .
-\end{align*}
+
+\newpage
+The inclusion $K_\rho(z)\in D$ follows by averaging $R(w)-w\in D$.
+Put $V=\sum_{j\ge1}\sigma^{4j-4}a_{2j}$ and
+\[
+ Q_0=(1-\beta\rho)^2+\sum_{j\ge1}
+              (s\sigma^{2j-2}-\beta\rho^{2j})^2 a_{2j} .
+\]
 Both $T_0(G)$ and $H(G)$ are centred. Their mean squared lengths divided
 by $N$ are $1+s^2V$ and $Q_0$, respectively, by orthogonality.
 
-\newpage
 Consider a nonisolated vertex $x$ and write $w=1-\alpha^2$, $z=x-\alpha f$.
 For a neighbour $y$ put $r_*=\epsilon+\eta$. Then
 $z\cdot(x-y)=1+O(r_*)$ and $z\cdot y=-\alpha^2+O(r_*)$.
@@ -287,23 +433,17 @@ and Cauchy--Schwarz bound the main term by
 
 The derivative of $F$ is odd, symmetric and bounded in operator norm by
 $1/\sigma$. Thus $T_0$ is an invertible smooth map by the contraction
-principle and the inverse function theorem. Pairing $G$ and $-G$ gives
+principle and the inverse function theorem. Write
+$\mathcal J=-2N^{-1}\E\log\det DT_0(G)$.
+Let $\nu$ be the law of $Y$ rescaled to have second moment $N$,
+and $\gamma_N$ standard Gaussian measure. Change of variables gives
 \[
- \E\log\det DT_0(G)
- =\tfrac12\E\tr\log(I-s^2 DF(G)^2)\ge-\tfrac12 N c W_0,\qquad
- c=-\sigma^2\log(1-s^2/\sigma^2).
-\]
-Here we used the chord bound for the concave logarithm and
-$\E\|DF\|_{\HS}^2=N W_0$. Let $\nu$ be the law of $Y$ rescaled to have
-second moment $N$, and $\gamma_N$ standard Gaussian measure.
-Change of variables in relative entropy gives
-\[
- D(\nu\Vert\gamma_N)=\tfrac N2\log(\E |Y|^2/N)-\E\log\det DT_0(G)
- \le\tfrac N2\big(\log M+cW_0+O(\sqrt{r_*}+N^{-1/4})\big).
+ D(\nu\Vert\gamma_N)=\tfrac N2\big(\log(\E|Y|^2/N)+\mathcal J\big)
+ \le\tfrac N2\big(\log M+\mathcal J+O(\sqrt{r_*}+N^{-1/4})\big).
 \]
 Rescaling preserves membership in $K_x$. By the binary entropy bound,
 $\nu(K_x)\log(1/\gamma_N(K_x))\le D(\nu\Vert\gamma_N)+\log 2$.
-If $\log M+cW_0\le2\log C_*$ uniformly, the minimum Gaussian mass
+If $\log M+\mathcal J\le2\log C_*$ uniformly, the minimum Gaussian mass
 $p$ of the cones in the part is at least
 $\exp(-N(\log C_*+O(\sqrt{r_*})+o(1)))$. This also holds at isolated
 vertices. For $l$ vertices, $\lceil(1+\log l)/p\rceil$ independent
@@ -313,61 +453,134 @@ bounded and $\log l=O_\epsilon(n)$. Taking $n$ to infinity and then
 the widths to zero gives the upper base $C_*$.
 
 \newpage
+\section{The fourth moment of the smoothed Hessian}
+
+We bound $\mathcal J$ separately in each Hermite degree. We first give
+the fourth-moment argument of \cite[Lemma 8.1]{AI}.
+For $0<t<1$ define
+\[
+       B_t=P_{\sqrt t}J,\qquad
+       M_k(t)=N^{-1}\E\tr B_t(G)^{2k},\qquad D_i=\partial_i B_t .
+\]
+Each $B_t$ is a symmetric contraction. Its limit at $t=0$ is
+$\E J=0$ by oddness. For the Gaussian generator
+$\mathcal L=\Delta_z-z\cdot\nabla_z$, the action on each Hermite degree
+gives $\partial_t B_t=-\mathcal L B_t/(2t)$. Gaussian smoothing of
+bounded $J$ justifies differentiation and integration by parts on compact
+subintervals of $(0,1)$. Cyclicity of the trace gives
+\begin{align*}
+ M_2'(t)&=\frac{2}{tN}\sum_i\E\big[
+       2\tr(D_i^2 B_t^2)+\tr(D_i B_t D_i B_t)\big]\\
+ &\le\frac{6}{tN}\sum_i\E\tr(D_i^2 B_t^2),
+\end{align*}
+since $\tr(D_i^2 B_t^2)-\tr(D_i B_t D_i B_t)
+=\tfrac12\|D_i B_t-B_t D_i\|_{\HS}^2$.
+For fixed $z,v$, differentiation of the averaging kernel gives
+\[
+ D_i(z)v=\sqrt{t/(1-t)}\,\E\big[G'_i J(\sqrt t\,z+\sqrt{1-t}\,G')v\big] .
+\]
+Bessel's inequality for the constant and the coordinates of $G'$ yields
+\[
+ \sum_i|D_i(z)v|^2
+ \le\frac{t}{1-t}\big(P_{\sqrt t}|Jv|^2(z)-|B_t(z)v|^2\big)
+ \le\frac{t}{1-t}\big(|v|^2-|B_t(z)v|^2\big).
+\]
+Taking the trace against $B_t^2$ now gives
+$M_2'(t)\le6(M_1(t)-M_2(t))/(1-t)$. Put $q=\sigma^2$.
+Multiply by $(1-t)^{-6}$ and integrate up to $q$, using bounded
+convergence at zero. Since $M_1(t)=\sum_{j\ge1}2j a_{2j}t^{2j-1}$,
+termwise integration of nonnegative terms gives
+\begin{equation}\label{eq:flow}
+ M_2(q)\le\sum_{j\ge1}2j a_{2j} H_{2j-1}(q),\qquad
+ H_\ell(q)=6(1-q)^6\int_0^q\frac{t^\ell}{(1-t)^7}\,dt .
+\end{equation}
+In particular $H_\ell(q)\le q^\ell$ and direct integration gives
+\[
+ H_1=\frac{6q-1+(1-q)^6}{5},\qquad
+ H_3=\tfrac32q^4-\tfrac35q^5+\tfrac1{10}q^6,\qquad H_5=q^6 .
+\]
+
+Write $x=s^2/q<1$. Since $DF=B_q/\sigma$ is odd, pairing $G$ and
+$-G$ and expanding the matrix logarithm gives
+\[
+ \mathcal J=-N^{-1}\E\tr\log(\Id-xB_q(G)^2)
+             =\sum_{k\ge1}\frac{x^k}{k}M_k(q).
+\]
+The series converges absolutely since the eigenvalues of $B_q$ are in
+$[-1,1]$. Thus $M_k(q)\le M_2(q)$ for $k\ge2$. Put
+$L_0=\sum_{k\ge2}x^k/k$. By \eqref{eq:flow},
+\begin{equation}\label{eq:jac}
+ \mathcal J\le\sum_{j\ge1}2j a_{2j}
+             \big(xq^{2j-1}+L_0H_{2j-1}(q)\big).
+\end{equation}
+
+\newpage
 \section{A rational certificate}
-Use the following exact parameters.
+
+Use these exact parameters.
 \[
 \begin{array}{rrrr}
-\beta=0.78434 &\rho=0.852055 &s=0.12633 &\sigma=0.72272\\
-\zeta=0.67123 & T=1.34015 &\omega=0.012053 . &
+\beta=0.780724607 & \rho=0.857485848 & s=0.128137910 & \sigma=0.706826074\\
+\zeta=0.669113290 & T=1.339442051 & \omega=0.013841222 . &
 \end{array}
 \]
-Put $x_0=s^2/\sigma^2$ and
-$c_+=\sigma^2(\sum_{i=1}^5 x_0^i/i+x_0^6/(6(1-x_0)))\ge c$.
-Set $M_0=1+A(1-\beta\rho)^2+B\beta^2$. The tangent bound for $\log M$
-at $T$, with $h=1-\sum a_{2j}$, gives
+For the first three degrees use $L_0\le L_+=x^2/2+x^3/(3(1-x))$.
+For the rest use $H_\ell(q)\le q^\ell$ in \eqref{eq:jac} and
 \[
- \log M+cW_0\le \log T+M_0/T-1+\sum_{j\ge1}d_j a_{2j},
+ q(x+L_0)\le c_+=q\left(\sum_{i=1}^5\frac{x^i}{i}
+                               +\frac{x^6}{6(1-x)}\right).
+\]
+Consequently
+$\mathcal J\le\sum_{j\ge1}2j c_j a_{2j}$ with
+\[
+ c_j=\begin{cases}
+ xq^{2j-1}+L_+H_{2j-1}(q),&1\le j\le3,\\
+ c_+\sigma^{4j-4},&j\ge4 .
+ \end{cases}
+\]
+Set $M_0=1+A(1-\beta\rho)^2+B\beta^2$. The tangent bound for $\log M$
+at $T$, with $h=1-\sum_{j\ge1}a_{2j}$, gives
+\[
+ \log M+\mathcal J\le\log T+M_0/T-1+\sum_{j\ge1} d_j a_{2j},
 \]
 \[
  d_j=\frac{s^2\sigma^{4j-4}+A(s\sigma^{2j-2}-\beta\rho^{2j})^2-B\beta^2}{T}
- +2jc_+\sigma^{4j-4}.
+       +2j c_j .
 \]
-Direct rational substitution gives $3\omega-d_1>1.5\cdot10^{-6}$ and
-$-4\omega-d_2>2\cdot10^{-6}$. For $j\ge3$ drop the nonpositive cross term and
-use $4\sigma^4<3$ to obtain
+Direct rational substitution gives
 \[
- d_j\le\frac{(1+A)s^2\sigma^8+A\beta^2\rho^{12}-B\beta^2}{T}
-            +6c_+\sigma^8<-0.084 .
+ 2.99372\omega-d_1>1.65\cdot10^{-9},\qquad
+ -3\omega-d_2>3.87\cdot10^{-9},\qquad
+ -2\omega-d_3>0.067 .
 \]
-By \eqref{eq:energy} the series is at most
-$\omega(3a_2-4a_4)\le\omega$. Set $q=M_0/T-1+\omega$ and
-$C_*=\sqrt{T e^q}$. Then $\log M+cW_0\le2\log C_*$, $0<q<1$ and
+For $j\ge4$ drop the nonpositive cross term. Since $\rho<1$ and
+$5\sigma^4<4$, the remaining positive terms decrease, giving
 \[
- C_*^2=T e^q\le T\left(1+q+\frac{q^2}{2(1-q/3)}\right)
- <1.16544^2-0.0000027 .
+ d_j\le\frac{(1+A)s^2\sigma^{12}+A\beta^2\rho^{16}-B\beta^2}{T}
+                      +8c_+\sigma^{12}<-0.12 .
 \]
-The exponential estimate uses the successive term ratios starting at
-the quadratic term. In particular, for fixed sufficiently small
-$\epsilon,\eta$ the colouring in Section~3 gives
+Hence the sum is at most $\omega(2.99372a_2-3a_4-2a_6)\le\omega$ by
+\eqref{eq:energy}. Put $y=M_0/T-1+\omega$ and $C_*=\sqrt{T e^y}$.
+Then $\log M+\mathcal J\le2\log C_*$ uniformly. Since $0<y<1$, the
+successive term ratios starting at degree six are at most $y/7$, so
 \[
- \limsup_{n\to\infty} b(n)^{1/n}
-       \le C_* \exp\!\big(O(\sqrt{\epsilon+\eta})\big).
+ C_*^2\le T\left(\sum_{i=0}^5\frac{y^i}{i!}
+             +\frac{y^6}{720(1-y/7)}\right)
+           <1.1651014^2-3.83\cdot10^{-9}.
 \]
-The implicit constant depends only on the transport parameters. Letting
-both widths tend to zero proves Theorem~\ref{thm:main}.
+For fixed sufficiently small $\epsilon,\eta$, Section~3 gives
+$\limsup_{n\to\infty} b(n)^{1/n}\le C_*\exp(O(\sqrt{\epsilon+\eta}))$.
+The implicit constant depends only on the transport parameters.
+Letting both widths tend to zero gives an upper bound of
+$C_*<1.1651014<1.165102$, proving Theorem~\ref{thm:main}.
 
-\paragraph{Scope of the checks.}
-The scripts \texttt{verify.py} and \texttt{crosscheck.py} check the
-certificate using rational arithmetic. The first reads the seven parameters
-from this source file. To reproduce the comparisons, run
-\mbox{\texttt{python3 -B scripts/verify.py}} in the manuscript directory.
-The scripts \texttt{tensors.py}
-and \texttt{fields.py} test finite instances of the identities in
-Lemma~\ref{lem:key}. These tests do not establish the analytic argument.
+\small
+\paragraph{Reproducibility.}
+From the manuscript directory run \mbox{\texttt{python3 -B scripts/verify.py}}.
+The script reads the parameters from this source and checks the rational inequalities.
 
 \paragraph{AI assistance.}
-OpenAI Codex was used to develop and check the argument, write and run
-the verification scripts, and draft and edit the manuscript.
+OpenAI Codex assisted with the argument, the verification scripts and the manuscript.
 
 \begin{thebibliography}{1}
 \bibitem{AI} \emph{An improved upper bound for Borsuk's partition question}.

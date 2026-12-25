@@ -11,7 +11,7 @@ least number that works for every such set in dimension $n$.
 | [Boolean cube and constant-weight slices](boolean/README.md) | At most $n+1$ parts for subsets of the Boolean cube in dimensions 10 and 11. At most $n$ parts for subsets of a constant-weight slice through dimension 11. | [Code](boolean/) · [Tables](boolean/RESULTS.md) · [Data](boolean/data/) |
 | [Ternary cube](ternary/README.md) | At most $n+1$ parts for subsets of the ternary cube through dimension 8. | [Code](ternary/) · [Tables](ternary/RESULTS.md) · [Colouring certificates](ternary/certs/) |
 | [Upper bounds in dimensions 9–32](upper_bounds/README.md) | Bounds on $b(n)$ in 24 dimensions, including $b(9)\le 80$ and $b(16)\le 5305$. | [Manuscript](upper_bounds/main_upper_bounds_borsuk_v2.pdf) · [Table](upper_bounds/bounds_v2.csv) · [Verification scripts](upper_bounds/scripts/v2/) |
-| [Asymptotic upper bound](asymptotic/README.md) | $\limsup_{n\to\infty} b(n)^{1/n}<1.16544$ via a weighted Hessian inequality and Gaussian transport. | [Manuscript](asymptotic/main_asymptotic_bound.pdf) · [LaTeX](asymptotic/main_asymptotic_bound.tex) · [Verification scripts](asymptotic/scripts/) |
+| [Asymptotic upper bound](asymptotic/README.md) | $\limsup_{n\to\infty} b(n)^{1/n}<1.165102$ via a Hessian inequality and a fourth-moment bound for Gaussian transport. | [Manuscript](asymptotic/main_asymptotic_bound.pdf) · [LaTeX](asymptotic/main_asymptotic_bound.tex) · [Verification scripts](asymptotic/scripts/) |
 
 ## Papers
 

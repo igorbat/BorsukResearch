@@ -189,7 +189,8 @@ def test(raw):
     C = comp(add(JL, L2, -1), 2)
     check(comp(JL, 0) == S and comp(JL, 2) == add(U, C), 'projections')
     check(sq(L) == rank and sq(S) == tr, 'normalisation')
-    check(rank >= sq(JL) >= tr + sq(add(U, C)), 'contraction (2)')
+    fourth = sq(comp(JL, 4))
+    check(rank >= sq(JL) >= tr + sq(add(U, C)) + fourth, 'contraction (2)')
     mixed = star(L, mul(S, L))
     check(sq(U) == mixed/2 + 3*sq(W)/4, 'weighted pairings (3)')
     C2 = tensor(C, 2)
@@ -202,13 +203,26 @@ def test(raw):
     check(star(C, U) == cross, 'weighted cancellation')
     square = sq(add(W, C, Q(4, 3)))
     check(sq(add(U, C)) == mixed/2 - sq(C)/3 + 3*square/4, 'weighted square (5)')
-    check(sq(C) <= 3*norm(J3), 'Bessel (6)')
-    check(mixed >= tr, 'reciprocal weights (7)')
+    check(sq(C) <= 3*norm(J3), 'Bessel bound')
+    check(mixed >= tr, 'reciprocal weights (6)')
     gap = rank + norm(J3) - Q(3, 2)*tr
-    residuals = (rank-sq(JL), sq(JL)-tr-sq(add(U, C)),
+    residuals = (rank-sq(JL), sq(JL)-tr-sq(add(U, C))-fourth, fourth,
                  (mixed-tr)/2, norm(J3)-sq(C)/3, 3*square/4)
-    check(min(residuals) >= 0 and sum(residuals) == gap, 'Lemma 1')
-    return (noncommuting, cross != 0, b != 0, mixed > tr, rank == 1, gap == 0)
+    check(min(residuals) >= 0 and sum(residuals) == gap, 'projection bound (7)')
+
+    # Some perturbations below preserve T and D but violate the extra
+    # symmetry hypothesis of (8). Only apply (8) and (1) when it holds.
+    full = symmetric(tensor(J, 5))
+    if full:
+        J5 = comp(J, 5)
+        # In input coordinates K is the contraction of two slices with S^+.
+        K = matrix(lambda i, j: sum(inv[k, l]*T[i, k, p]*T[p, l, j]
+                                    for k, l, p in product(I, repeat=3)))
+        alpha = inner(J3, mul(K, J3))
+        check(fourth+norm(J5)/3 >= alpha/4, 'fourth projection (8)')
+        check(Q('1.49686')*tr <= rank + Q(3, 4)*norm(J3) + norm(J5)/3,
+              'Hessian estimate (1)')
+    return (noncommuting, cross != 0, b != 0, mixed > tr, rank == 1, gap == 0, full)
 
 
 def main():
@@ -229,7 +243,8 @@ def main():
     results = list(map(test, fields))
     print(len(results), 'exact rational fields passed')
     for name, column in zip(('noncommuting slices', 'nonzero cross',
-                             'non-diagonal S', 'strict weight gain', 'rank one', 'zero gap'),
+                             'non-diagonal S', 'strict weight gain', 'rank one', 'zero gap',
+                             'full symmetry through degree five'),
                             zip(*results)):
         print(name, sum(column))
         check(any(column), name)
