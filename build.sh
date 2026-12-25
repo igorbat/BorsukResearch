@@ -5,3 +5,4 @@ cd "$(dirname "$0")"
 
 ./boolean/build.sh "$PWD/build"
 ./ternary/build.sh "$PWD/build"
+./grunbaum/build.sh "$PWD/build"

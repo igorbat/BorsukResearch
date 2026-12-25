@@ -8,6 +8,8 @@ work/
 __pycache__/
 /asymptotic/*.aux
 /asymptotic/*.out
+/grunbaum/*.aux
+/grunbaum/*.out
 /upper_bounds/*.aux
 /upper_bounds/*.out
 

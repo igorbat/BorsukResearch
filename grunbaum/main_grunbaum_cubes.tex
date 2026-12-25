@@ -1,0 +1,1076 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{indentfirst}
+\usepackage{amsfonts,amssymb,amsmath,amsthm}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{hyperref}
+
+\usepackage{geometry}
+\geometry{left=3cm,right=1cm,top=2cm,bottom=2cm}
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ecc}{\operatorname{ecc}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Early}{\mathcal E}
+\newcommand{\gbar}{\bar g}
+
+\hypersetup{
+    pdftitle={Gr\"unbaum's Covering Problem for Subsets of the Boolean and Ternary Cubes},
+    pdfauthor={Igor Batmanov},
+    hidelinks
+}
+
+\title{Gr\"unbaum's Covering Problem for Subsets\\ of the Boolean and Ternary Cubes}
+\author{Igor Batmanov}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We determine the minimum number of Euclidean balls of diameter $\sqrt6$ that
+cover the Boolean vectors of weight three. For open balls and $n\ge24$,
+or closed balls and $n\ge32$, the answer is
+$\lceil a(a-1)/4\rceil+\lceil b(b-1)/4\rceil$, where
+$a=\lfloor n/2\rfloor$ and $b=\lceil n/2\rceil$.
+The same balls cover all smaller weights. The ratio to the fractional
+covering number of the layer tends to $3/2$. The proof uses a triangle
+count and, for $n\ge91$, requires no enumeration.
+
+The layer requires more than $n+1$ open balls for every $n\ge13$ and
+more than $n+1$ closed balls for every $n\ge15$. In dimension $14$ it
+requires at least $15$ closed balls. We prove by computer that $n+1$ open
+balls of the set's diameter suffice for all subsets of the Boolean cube
+for $n\le10$ and of the ternary cube for $n\le7$. For closed balls the
+Boolean bound holds through $n=11$.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite $V\subset\R^n$ of diameter $d>0$ let $g(V)$ and $\gbar(V)$
+denote the least numbers of open and closed Euclidean balls of radius $d/2$
+that cover $V$. Centres are unrestricted. Clearly $\gbar(V)\le g(V)$.
+An open cover gives a Borsuk partition into sets of smaller diameter by
+assigning each point to one ball containing it.
+
+Gr\"unbaum asked how large these covering numbers can be \cite{Gru63}.
+The bound $n+1$ fails in general \cite{Dan65}, even for closed balls in
+$\R^5$ \cite{ABPR5}. The worst-case covering number grows exponentially
+\cite{BL91,ABP25}. For lattice polytopes see \cite{Rai05}. In particular,
+Arman, Bondarenko, Prymak and Radchenko \cite{ABPR26} obtain a lower bound
+of $(1.1602\ldots-o(1))^n$ using layers of the Boolean cube whose weights
+grow with the dimension.
+
+Identifying $U\subseteq[n]=\{1,\dots,n\}$ with its indicator $\mathbf1_U$, put
+\[
+ T_n=\binom{[n]}3,\qquad D_n=\bigcup_{i=0}^3\binom{[n]}i .
+\]
+For $n\ge6$ both diameters equal $\sqrt6$, attained by disjoint triples. Put $a=\lfloor n/2\rfloor$, $b=\lceil n/2\rceil$ and
+\[
+ P(n)=\left\lceil\frac12\binom a2\right\rceil+
+       \left\lceil\frac12\binom b2\right\rceil .
+\]
+
+\begin{theorem}\label{th:exact}
+For the layer $T_n$ and the Hamming ball $D_n$ we have
+\[
+ \begin{aligned}
+ g(T_n)=g(D_n)&=P(n) &&(n\ge24),\\
+ \gbar(T_n)=\gbar(D_n)&=P(n) &&(n\ge32).
+ \end{aligned}
+\]
+In each range the fractional covering number of $T_n$ is $\binom n3/(2n-5)$.
+\end{theorem}
+
+In particular, the integral optimum is $n^2/8-n/4+O(1)$, whereas counting
+triples in one ball gives only $(1+o(1))n^2/12$. The two roundings in
+$P(n)$ have a geometric origin. An efficient ball covers triples through
+two edges with a common endpoint. At the extremal edge count one has to
+pair the edges of two disjoint cliques separately.
+
+The same layer yields counterexamples to the bound $n+1$ well before
+the ranges of Theorem~\ref{th:exact}.
+
+\begin{theorem}\label{th:lower}
+We have $g(T_n)>n+1$ for every $n\ge13$ and $\gbar(T_n)>n+1$ for every
+$n\ge15$. At the boundary,
+\[
+     15\le g(T_{13})\le16,\qquad 15\le\gbar(T_{14})\le16.
+\]
+\end{theorem}
+
+For comparison, Goldstein \cite{Gol12} established the bounds in the third
+column of Table~\ref{tab:summary} by computer. We extend each of the four
+ranges. Throughout, a subset in a covering assertion has positive diameter.
+
+\begin{theorem}\label{th:upper}
+Let $V$ be a set of at least two points.
+\begin{itemize}
+\item If $V\subseteq\{0,1\}^n$ and $n\le10$, or $V\subseteq\{-1,0,1\}^n$ and $n\le7$, then
+      $g(V)\le n+1$.
+\item If $V\subseteq\{0,1\}^n$ and $n\le11$, then $\gbar(V)\le n+1$.
+\end{itemize}
+\end{theorem}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{llcccc}
+    \toprule
+    Cube & Balls & Goldstein \cite{Gol12} & Sufficient here & Undecided here & Failure\\
+    \midrule
+    $\{0,1\}^n$    & open   & $n\le7$ & $n\le10$ & $11,12$ & $n\ge13$\\
+    $\{0,1\}^n$    & closed & $n\le9$ & $n\le11$ & $12,13,14$ & $n\ge15$\\
+    $\{-1,0,1\}^n$ & open   & $n\le4$ & $n\le7$  & $8$--$12$ & $n\ge13$\\
+    $\{-1,0,1\}^n$ & closed & $n\le5$ & $n\le7$  & $8$--$14$ & $n\ge15$\\
+    \bottomrule
+    \end{tabular}
+    \caption{The bound $n+1$ for every subset of the indicated cube. The last column
+    gives dimensions in which the layer $T_n$ violates the bound.}
+    \label{tab:summary}
+\end{table}
+
+Theorem~\ref{th:upper} also recovers Borsuk's bound for subsets of
+$\{0,1\}^{10}$ \cite{BV25} and $\{-1,0,1\}^7$ \cite{Bat26}.
+We make no assumption that failure in one dimension implies failure in the next.
+
+Section~\ref{sec:edges} reduces the geometry of one ball to a finite list of
+families. Section~\ref{sec:exact} proves Theorem~\ref{th:exact} and gives a
+proof independent of computation for $n\ge91$. Section~\ref{sec:small}
+proves Theorem~\ref{th:lower} by counting incidences at individual coordinates
+and pairs. Sections~\ref{sec:roots}--\ref{sec:computation} give the separate
+tree certificates for Theorem~\ref{th:upper}.
+
+\section{Triples in one ball}\label{sec:edges}
+
+We use two families of triples. For $q\notin S$ and distinct $q,y,z$ let
+\[
+ \begin{aligned}
+ A(q,S)&=\{\{q,i,j\}:\{i,j\}\in\tbinom S2\},\\
+ B(q;y,z)&=\{U\in T_n:q\in U,\ U\cap\{y,z\}\ne\varnothing\}.
+ \end{aligned}
+\]
+We call $q$ the distinguished vertex. An edge means a pair of indices.
+Thus $B(q;y,z)$ consists of the $2n-5$ triples containing $qy$ or $qz$.
+
+\paragraph{Centres.}
+In both families take $c_q=1$. For $A$ take $c_i=2/h$ on $S$, where
+$h=|S|$, and zero elsewhere. Each triple of $A$ has squared distance
+$2-4/h$ from $c$. We shall use $h=7$ for open balls and $h=8$ for closed balls.
+For $B$ put
+\begin{equation}\label{eq:centre}
+ t=\frac1{n-3},\qquad c_y=c_z=\frac12-t,\qquad
+ c_i=t\quad(i\notin\{q,y,z\}).
+\end{equation}
+For $n\ge7$ we have $1/2-t\ge t$ and $\|c\|^2=3/2-t+2t^2<3/2$.
+For $U\in B$ the sum of the three corresponding coordinates is at least
+$3/2$, so
+$\|\mathbf1_U-c\|^2=3-2\sum_{i\in U}c_i+\|c\|^2\le\|c\|^2$.
+The same open ball contains $0$, $\{q\}$ and every pair through $q$.
+
+\paragraph{Ordering the coordinates.}
+For a ball of squared radius $3/2$ permute the coordinates so that
+$c_1\ge\cdots\ge c_n$. The order may differ from ball to ball.
+The triples it contains form an ideal in the componentwise order on increasing
+triples. Indeed, decreasing an index without creating a repetition can only
+increase the sum of the corresponding coordinates.
+
+Let $U$ be a random triple with any distribution on this ideal and put
+$p=\mathbb E\mathbf1_U$. Then
+\begin{equation}\label{eq:witness}
+ \mathbb E\|\mathbf1_U-c\|^2=3-\|p\|^2+\|p-c\|^2.
+\end{equation}
+Consequently $\|p\|^2>3/2$ for an open ball and $\|p\|^2\ge3/2$ for a
+closed ball. For example, if $(2,3,9)$ belongs to the ideal, we may choose
+a uniform pair from $[3]$ and independently a uniform element of
+$\{4,\ldots,9\}$. This gives $\|p\|^2=4/3+1/6=3/2$, ruling out an open ball.
+
+\paragraph{Finite check.}
+Set $(N,h)=(13,7)$ for open balls and $(14,8)$ for closed balls.
+Each record of the certificate gives a set of generators and a probability
+distribution on triples below at least one generator. We check this support
+condition, positivity, total mass one and the contradiction to
+\eqref{eq:witness} in rational arithmetic. An ideal containing all the
+generators of a record is thereby excluded. The files were obtained in
+dimension $N+1$. All generators and all support points lie in $[N]$, as the
+verifier checks.
+
+Call the maximal ideals avoiding these records \emph{templates}. We use
+only the fact that every ball on $T_N$, after sorting, is contained in a
+template. Additional templates that cannot arise from balls would do no harm.
+Here is the complete enumeration rule. Delete any triple whose principal
+ideal contains a forbidden set of generators. Order the remaining triples by
+the sum of their indices, breaking ties lexicographically. Starting with the
+empty ideal, append any later triple all of whose strict predecessors are
+present, provided no forbidden set is completed. Record the ideal at every
+step, including the initial one. Each admissible ideal occurs exactly once,
+in its increasing order. Retain the inclusion-maximal ones.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Balls & $N$ & Records & Ideals & Templates & $|A|,\ |B|$ & Largest other\\
+\midrule
+Open & 13 & 41 & 228 & 19 & $21,\ 21$ & 18\\
+Closed & 14 & 44 & 362 & 17 & $28,\ 23$ & 21\\
+\bottomrule
+\end{tabular}
+\caption{Enumeration on $[N]$. The two largest templates are
+$A(1,\{2,\ldots,h+1\})$ and $B(1;2,3)$.}\label{tab:ideals}
+\end{table}
+
+Table~\ref{tab:ideals} gives the counts. Only three templates contain
+$(1,2,N)$. The following list gives their maximal elements in the
+componentwise order, the initial pairs of their triples ending in $N$,
+and the number of triples containing none of these pairs.
+\begin{equation}\label{eq:tails}
+\begin{array}{lcc}
+ \text{Maximal elements}&\text{Pairs}&\text{Exceptions}\\ \hline
+ (1,3,N)                 &12,\ 13 &0\\
+ (1,2,N),\ (1,5,6)       &12      &6\\
+ (1,2,N),\ (2,3,5)       &12      &4
+\end{array}
+\end{equation}
+
+\begin{lemma}\label{lem:edges}
+Let $n\ge N$ and $C=\frac12\binom h2$. To any ball of squared radius
+$3/2$ one can assign $j\in\{0,1,2\}$ distinct edges, adjacent if $j=2$,
+so that at most $C(2-j)$ of the covered triples contain no assigned edge.
+For $j=1$ at most six exceptions suffice. The maximum number of triples in
+one ball is $\max\{\binom h2,2n-5\}$.
+\end{lemma}
+\begin{proof}
+Sort the centre and restrict to $[N]$. Dropping the other coordinates can
+only decrease distances to triples on $[N]$, so the restricted family lies
+in a template. If all covered triples lie on $[N]$, take $j=0$.
+Otherwise the ideal contains $(1,2,N)$ and we assign the pairs in
+\eqref{eq:tails}. If $(i,k,l)$ is covered and $l>N$, then $k<N$,
+since otherwise $(1,N-1,N)$ would belong to the template. Thus $(i,k,N)$
+belongs to it, and $ik$ is assigned. This proves the exception bounds.
+With one edge the size is at most $n-2+6\le2n-5$. The centres above
+attain the two terms of the maximum.
+\end{proof}
+
+\section{The exact covering number}\label{sec:exact}
+
+\subsection{Pairing edges for the upper bound}
+
+Split $[n]$ into two parts of sizes $a$ and $b$. Every triple contains an
+edge inside one part. In a clique of order $k\ge12$ we can cover the edges
+by $\lceil\binom k2/2\rceil$ pairs of adjacent edges in such a way that
+each vertex occurs as the common endpoint of some pair.
+
+Indeed, label the vertices cyclically modulo $k$. For each $i$ first take
+the pair $i(i+1),i(i+2)$. These $2k$ edges are distinct. The remaining
+graph is connected since steps $3$ and $4$ generate the cyclic group.
+Fix a spanning tree. If the remaining edge count is odd, set aside one
+edge outside the tree, which exists since $\binom k2-2k>k-1$.
+Orient all other edges outside the tree arbitrarily. Proceeding from the
+leaves to the root, orient each last tree edge so that the indegree of
+the child is even. The root then has even indegree too. Pair the incoming
+edges at each vertex. Pair the edge set aside, if any, with an already
+used adjacent edge.
+
+Use \eqref{eq:centre} for each pair. This covers $T_n$, and the condition
+on common endpoints covers all smaller weights as well. We obtain
+$g(D_n)\le P(n)$ for $n\ge24$.
+
+\subsection{Triangles above the bipartite bound}
+
+We give the rounding details of the linear triangle bound we use.
+The argument is a symmetrisation of the kind used in estimates for
+cliques of different orders \cite{Bol76}.
+
+\begin{lemma}\label{lem:triangles}
+If a simple graph on $n\ge24$ vertices has $m$ edges and $\tau$ triangles, then
+\[
+ \tau\ge c(m-M),\qquad
+ M=\left\lfloor\frac{n^2}4\right\rfloor,\qquad
+ c=\frac49\left(n-\frac13\right).
+\]
+\end{lemma}
+\begin{proof}
+Maximise $cm-\tau$ and among maximisers minimise the number of classes of
+vertices with identical open neighbourhoods. Each class is independent.
+If two distinct classes have no edges between them, replace all vertices
+in one by copies of a vertex in the other. The contribution per vertex is
+$c\deg v-e(G[N(v)])$, where $N(v)$ is its neighbourhood. No edge or
+triangle uses two vertices of the union. Copying the class with the larger
+contribution cannot decrease the objective, splits no other class and
+merges the two. Thus the graph is complete multipartite.
+
+Merging parts of orders $x,y$ changes the objective by $xy(n-x-y-c)$.
+With at least four parts, the smallest two have sum at most $n/2$, so
+this is positive. With three parts each has size less than $c$, since
+otherwise the other two could merge without loss. Fixing the third size
+$z$, the variable part of the objective is $(c-z)xy$. Hence the three
+sizes differ by at most one. In this case $m>M$, $m\le n^2/3$, and taking
+the product of the three sizes gives $\tau\ge(n^3-3n-2)/27$. Thus
+\[
+ \frac{\tau}{m-M}\ge\frac{4(n^3-3n-2)}{9(n^2+3)}
+ =\frac49\left(n-\frac{6n+2}{n^2+3}\right)>c.
+\]
+For one or two parts $m\le M$. In all cases $cm-\tau\le cM$.
+\end{proof}
+
+\subsection{Edges forced by a cover}
+
+\begin{proof}[Proof of Theorem~\ref{th:exact}]
+Suppose $p<P(n)$ balls cover $T_n$. Assign $j_i$ edges to ball $i$ as in
+Lemma~\ref{lem:edges}, and let $H$ be the simple graph formed by all assigned
+edges. Set $s=\sum_i(2-j_i)$. Each triangle of $G=\overline H$ must occur
+among the exceptions of at least one ball, so $\tau(G)\le Cs$.
+
+Write $A_0=\binom a2$ and $B_0=\binom b2$. The two ceilings give
+$2p\le A_0+B_0=\binom n2-M$. Since $e(H)\le2p-s$, we obtain
+$m=e(G)\ge M+s$. Lemma~\ref{lem:triangles} yields
+\[
+ Cs\ \ge\ \tau(G)\ \ge\ c(m-M)\ \ge\ cs .
+\]
+For $n\ge24$ we have $c>21/2$, and for $n\ge32$ we have $c>14$.
+Thus $s=0$, $\tau(G)=0$ and $m=M$ in the respective ranges.
+
+By equality in Mantel's theorem, $G=K_{a,b}$. Indeed, take a vertex of
+maximum degree $d$. Its neighbours are independent, so the sum of the
+degrees of the other $n-d$ vertices is at least $m$ and at most
+$d(n-d)\le M$. Equality forces these $n-d$ vertices to be independent
+and all cross edges to be present.
+
+Consequently $H=K_a\sqcup K_b$ and $A_0+B_0=e(H)=2p$. Every assigned
+edge occurs once. Since $p<P(n)$, both $A_0$ and $B_0$ must be odd.
+Each pair of adjacent edges lies in a single component, making such a
+pairing impossible. This proves the lower bound. Together with the
+construction and $T_n\subseteq D_n$ it gives the two equalities.
+
+A fractional cover assigns nonnegative weights to balls so that the total
+weight at each triple is at least one, and minimises the sum of the weights.
+By Lemma~\ref{lem:edges} a ball covers at most $2n-5$ triples in our ranges.
+Summing the constraints gives the fractional lower bound. Giving equal
+weight to all coordinate permutations of the ball in \eqref{eq:centre},
+scaled to give weight one at each triple, attains it.
+\end{proof}
+
+\subsection{A proof without enumeration for large dimensions}\label{sec:analytic}
+
+For $n\ge91$ the preceding proof works for both kinds of balls with $C=40$.
+We supply a direct substitute for the finite check. Sort the centre as before.
+If $(1,3,12)$ is covered, each covered triple contains $\{1,2\}$ or $\{1,3\}$.
+Indeed, any exception would force $(1,4,5)$ or $(2,3,4)$ into the ideal.
+Give this forced triple probability $1/4$. With probability $3/4$ take
+$1$, a uniform element of $\{2,3\}$ and an independent uniform element
+of $\{6,\ldots,12\}$. All these triples are in the ideal. In the two cases
+the squared norms of their mean indicators are respectively
+\[
+ 1+2(3/8)^2+2(1/4)^2+9/112,\qquad
+ (3/4)^2+2(5/8)^2+(1/4)^2+9/112 .
+\]
+Both are less than $3/2$, contradicting \eqref{eq:witness} even for a
+closed ball. Assign both edges in this case.
+
+Otherwise assign just $\{1,2\}$. Every exception is supported on $[11]$.
+To bound their number let $X$ be the indicator of a uniform triple on
+$[11]$ and let $\mu=\mathbb EX$. If the exceptions have positive relative
+size $\alpha$, write $p$ for the conditional mean on this event $E$.
+By \eqref{eq:witness},
+$\|p-\mu\|^2=\|p\|^2-9/11\ge3/2-9/11$.
+For the unit vector $u$ along $p-\mu$, the random variable
+$Y=\langle u,X-\mu\rangle$ has variance $12/55$. Indeed the covariance
+matrix is scalar on the subspace perpendicular to the all-ones vector,
+with trace $3-9/11$ and rank ten. Cauchy--Schwarz gives
+\[
+ \alpha^2\|p-\mu\|^2
+ =\bigl(\mathbb E[Y(\mathbf1_E-\alpha)]\bigr)^2
+ \le \frac{12}{55}\alpha(1-\alpha).
+\]
+Hence $\alpha\le8/33$ and there are at most $\binom{11}3\cdot8/33=40$
+exceptions. Now $c>40$ and $n-2+40\le2n-5$, as required for both the
+integral and fractional arguments.
+
+\section{The boundary dimensions}\label{sec:small}
+
+For open balls and $n\ge14$, Lemma~\ref{lem:edges} gives at most $2n-5$
+triples per ball. For closed balls and $n\ge15$ it gives at most
+$\max\{28,2n-5\}\le2n-2$. The differences
+\[
+ \begin{aligned}
+ \binom n3-(n+1)(2n-5)&=\tfrac16\bigl(n^2(n-15)+20n+30\bigr),\\
+ \binom n3-(n+1)(2n-2)&=\tfrac16\bigl(n^2(n-15)+2n+12\bigr)
+ \end{aligned}
+\]
+are positive in the respective ranges. At $n=13$ for open balls and $n=14$
+for closed balls the same count gives only $14$ and $13$ balls. We now
+exclude a cover by $14$ balls in each case.
+
+\subsection{Multiplicities and vertex data}
+
+Put $n=N$ and $h=n-6$. Extend each family in a hypothetical cover to a
+permuted template from Section~\ref{sec:edges}. We may repeat templates
+to bring their number to $14$. Suppose there are $a$ copies of type $A$,
+$b$ of type $B$ and a multiset $\mathcal E$ of $k=14-a-b$ other templates.
+Here $a,b$ are counts, independent of the part sizes in Theorem~\ref{th:exact}.
+For the multiplicity $m(U)$ of a triple, the total excess is
+\[
+ r=\sum_{U\in T_n}(m(U)-1)
+ =a\binom h2+b(2n-5)+\sum_{F\in\mathcal E}|F|-\binom n3\ge0.
+\]
+For $n=13$ this gives $r\le8$, $k\le2$ and $|F|\ge13$ for every template
+used. For $n=14$ it gives $r\le28-5b-7k$, hence $k\le4$.
+
+At a vertex $v$ record a tuple $(x,y,u,s,\ell,e)$. The first two entries
+count the times $v$ is distinguished in $A$ and $B$ respectively. The next
+two count occurrences as one of the two neighbours in $B$ and as an element
+of $S$ in $A$. Finally $\ell=\sum_{U\ni v}(m(U)-1)$, and $e$ counts
+triples through $v$ in $\mathcal E$, with multiplicity. Form a multigraph
+$H$ of the two edges of each $B$, oriented out of its distinguished vertex.
+Write $d=2y+u$ for the total degree at $v$ and $L=n-1$.
+
+A template $B$ contributes $2n-5$, $n-2$ or $2$ triples through $v$
+according to its role. Counting all occurrences gives
+\begin{equation}\label{eq:role}
+ \ell=\binom h2x+(2n-7)y+(n-4)u+2b+(h-1)s+e-\binom L2 .
+\end{equation}
+We require $0\le\ell\le r$, $s\le a-x$, $u\le b-y$ and
+\begin{equation}\label{eq:totals}
+ \sum_v(x_v,y_v,u_v,s_v,\ell_v)=(a,b,2b,ha,3r).
+\end{equation}
+
+For $n=13$ a repeated edge gives at least $11$ excess occurrences, so $H$
+is simple. Put $W=\sum_v\binom{d_v}2$ and let $\tau$ count its triangles.
+By inclusion-exclusion the union of the $B$ templates has size
+$22b-W+\tau$. Their excess alone gives $r\ge W-\tau-b$.
+Since $3\tau\le W$, this implies
+\begin{equation}\label{eq:wedge}
+ 2W\le3(r+b).
+\end{equation}
+For fixed degree sum $4b$ the smallest possible sum of binomial coefficients
+over integer degree lists occurs when the entries differ by at most one.
+
+\subsection{Losses in a link}
+
+In the link of $v$ we delete $v$ from each triple through it, obtaining a
+cover of the edges of $K_L$. The $B$ templates in which $v$ is distinguished
+or a specified neighbour give $d$ full stars. In $y$ cases two stars are
+already combined within a template. This accounts for $d(L-1)-y$
+occurrences and at most $\binom L2-\binom{L-d}2$ distinct edges. Hence
+the loss is at least $L_0=\binom d2-y$. For an upper bound on the union we
+may enlarge the set of star centres to $d$ distinct points if some coincide.
+The constraints above give $d\le L$.
+
+On the remaining $m=L-d$ points we still have to account for $x$ cliques
+of order $h$ and $s$ stars of $h-1$ edges contributed by the $A$ templates.
+Here and below we bound the number of new edges they can cover. Other
+templates cannot undo a loss already incurred. When $x>0$,
+\eqref{eq:role} and the bounds on $r$ give $d\le5$, so $m\ge h$.
+Enlarge each truncated clique to $h$ points and put
+$p=m-h=5-d$, $\gamma=h-1-p$.
+
+After enlarging the cliques, a star centred in a clique adds at most $p$ new edges. At a point outside
+all cliques the stars with that centre add at most $m-1=(h-1)+p$ edges
+in total, so we may allow $h-1$ edges to the first and $p$ to each further
+star. Deleted centres add nothing. It follows that
+\begin{align}
+ x=1:\quad &\ell\ge L_0+\gamma\max(0,s-p),\label{eq:one}\\
+ x=2:\quad &\ell\ge L_0+\binom{j_0}2+\gamma s,\qquad
+ j_0=2h-m=\gamma+1.\label{eq:two}
+\end{align}
+Indeed in the second case, if the intersection has size $j\ge j_0$,
+there are $j-j_0$ points outside both cliques. The extra loss is at least
+$\binom j2+\gamma\max(0,s-j+j_0)$. Increasing $j$ by one raises the first
+term by $j>\gamma$, so the minimum occurs at $j_0$.
+
+For three cliques let $t$ be the size of the common intersection. The sum
+of the three pairwise intersection sizes is at least $3h-m+t$. Let
+$J(w)$ be the sum of $\binom{w_i}2$ over three integers as equal as possible
+with sum $w$. Inclusion-exclusion gives a loss beyond $L_0$ of at least
+\[
+ J(3h-m+t)-\binom t2\ \ge\ J(3h-m).
+\]
+For the needed values $3h-m=9,11,13$ this follows by substituting
+$0\le t\le h$ using $J(w+1)-J(w)=\lfloor w/3\rfloor$.
+For $n=13$ we can ignore the full stars and take $m=12$. Three cliques
+already lose $J(9)=9>r$. For $n=14$, \eqref{eq:role} rules out $x\ge4$
+and forces $d\le1$ if $x=3$. Then $J(11)=15$ or $J(13)=22$ applies.
+
+\subsection{Two tests on pairs}
+
+For fixed $\mathcal E$ let $C_{\mathcal E}(e,f)$ be the largest possible
+total number of triples through an ordered pair of distinct vertices in
+the exceptional templates, given that their two total degrees there are
+$e,f$. Start with value zero at $(0,0)$. For each successive template try
+every ordered pair of distinct positions, add the two degrees to the
+arguments and the pair multiplicity to the value. Keep the largest value
+for each new pair of arguments. We use this upper bound separately for
+each pair, allowing the placements to vary.
+
+Suppose $vw$ is absent from $H$ and no $A$ distinguished at one endpoint
+has the other in its set $S$. Among the $n-2$ triples through $vw$, the
+$B$ templates can then cover at most $d_v+d_w$, since the third vertex
+must be a neighbour of an endpoint. The $A$ templates can cover at most
+$\min(s_v,s_w)$, since both endpoints must belong to the same $S$.
+The number of vertices $w$ for which this would be insufficient cannot
+exceed the number of available adjacencies and memberships at $v$. Thus
+\begin{equation}\label{eq:pairs}
+ \#\{w\ne v:d_v+d_w+\min(s_v,s_w)+C_{\mathcal E}(e_v,e_w)<n-2\}
+ \le d_v+h x_v+s_v .
+\end{equation}
+
+For $n=13$ consider a directed edge $w\to v$ of $H$ with $u_v=1$.
+All triples on $vw$ are covered by its template. Of the $d_v+d_w-2$
+other incident edges, one belongs to this template. Each remaining edge
+contributes a further occurrence of a triple on $vw$. Two such edges
+could count the same occurrence only if they were $z\to v,z\to w$ in
+a single template, impossible since $u_v=1$. At least $s_v+s_w-a$ of
+the $A$ templates contain both vertices in $S$. These excess occurrences
+are counted at both endpoints, giving
+\begin{equation}\label{eq:incoming}
+ \max(0,d_v+d_w-3)+\max(0,s_v+s_w-a)\le\min(\ell_v,\ell_w).
+\end{equation}
+For a group of identical tuples with $u_v=1$, sum $2y_w$ over all vertices
+$w$ satisfying \eqref{eq:incoming} for that tuple. Even allowing loops in
+this estimate, the sum must be at least the size of the group.
+
+\subsection{Enumeration of the tuples}
+
+We give the details of the second finite check. A profile consists of
+$a,b,\mathcal E$ and the multiset of the $n$ vertex tuples.
+\begin{enumerate}
+\item Enumerate the multisets $\mathcal E$ and the counts $b$ allowed by
+$r\ge0$ and, for $n=13$, the minimum possible $W$ in \eqref{eq:wedge}.
+For each exceptional template form its vector of degrees on $[n]$.
+\item Generate all sorted sums of these vectors under independent
+permutations. To combine two vectors fix the first, pair its first entry
+with each distinct remaining value in the second, and recurse on the
+tails. Sort the sums and discard duplicates. A common permutation is free,
+so for four vectors we can combine two blocks of two in the same way.
+The resulting rows give all possible multisets of $e_v$.
+\item For each $e$ list all nonnegative tuples satisfying \eqref{eq:role},
+the bounds following it and the link inequalities. A row can be discarded
+as soon as the sum of the minimum possible $\ell$ exceeds $3r$. Process
+equal $e$ values together, choosing tuple indices in nondecreasing order
+within a group. Subtract $(x,y,u,\ell)$ from the remaining totals
+$(a,b,2b,3r)$ and, for $n=13$, subtract $\binom d2$ from the remaining
+allowance $\lfloor3(r+b)/2\rfloor$. Discard negative remainders and
+require the four totals to vanish at the end. The sum of the $s_v$ then
+follows from \eqref{eq:role} and is checked separately.
+\item Apply \eqref{eq:pairs}, then \eqref{eq:incoming} for $n=13$.
+The verifier checks the exact form of every surviving profile.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Case & Profiles & Excluded by \eqref{eq:pairs} & Excluded by
+\eqref{eq:incoming} & Remaining\\
+\midrule
+Open, $n=13$ & $18\,888$ & $18\,883$ & 5 & 0\\
+Closed, $n=14$ & $5\,493$ & $5\,491$ & 0 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Counts after the link bounds and the two tests on pairs.}
+\label{tab:profiles}
+\end{table}
+
+Table~\ref{tab:profiles} settles the open case. For example, in three of
+the last five profiles $b=5$ and five vertices have tuple $(0,1,1,5,2,0)$.
+No vertex with $y_w>0$ satisfies \eqref{eq:incoming} for this tuple.
+The other two profiles have $b=6$ and respectively five and four vertices
+of tuple $(0,1,1,5,4,0)$, with at most two and zero available incoming
+edges.
+
+\subsection{The last two closed profiles}
+
+\paragraph{Fourteen templates of type $A$.}
+Every vertex has tuple $(1,0,0,8,6,0)$. Write $v\to w$ if $w\in S_v$.
+Both degrees are eight, so each vertex has at least three mutual neighbours
+among the other thirteen. For a mutual pair $v,w$ the intersection
+$S_v\cap S_w$ has size at least two. Each common point gives a repetition
+between the two templates.
+
+These losses add in the link of $v$. On a triple covered at $v$, every
+other template containing it contributes exactly one excess occurrence.
+The three mutual neighbours therefore exhaust all six losses at $v$.
+There are exactly three such neighbours, with exactly two common points
+for each mutual pair. Every repeated triple must be covered at all three
+of its vertices, since a vertex at which it was absent would have a loss
+outside the six counted above. Thus in the cubic graph of mutual pairs
+each edge has two common neighbours. The neighbours of each vertex form
+a triangle, so each component is $K_4$. This contradicts $4\nmid14$.
+
+\paragraph{Twelve templates of type $A$ and two complete triple systems on six vertices.}
+Two vertices have tuple $(0,0,0,12,6,0)$, the other twelve have
+$(1,0,0,6,2,10)$. A vertex of a complete system has degree ten in it,
+so the systems are disjoint. The two vertices $z,z'$ outside them lie in
+every $S_v$.
+
+On the twelve distinguished vertices draw the same arcs as above.
+Every pair has at least one direction, or its triple with $z$ would be
+uncovered. There are $12\cdot6=72$ arcs on $66$ pairs, giving six mutual
+pairs. Each gives repetitions with both $z$ and $z'$. These exhaust
+$r=12\cdot28+2\cdot20-364=12$. Within either six-set no vertex can
+send arcs to two others, since this would repeat a triple of its complete
+system. At most six arcs would then have to cover fifteen pairs, a
+contradiction.
+
+\subsection{Two covers by sixteen balls}
+
+The following words specify the centres from Section~\ref{sec:edges}.
+Indices are hexadecimal digits. The first digit is $q$. Two further
+digits specify $y,z$ in $B$, and a longer suffix specifies $S$ in $A$.
+For $T_{13}$ use the following open balls.
+\begin{center}
+\small\ttfamily
+% begin centres 13
+21569abc 27d 3125abcd 413678ab 425 5169abcd 612358ab 71369abc\\
+758 81235abc 91467acd 938 b1469acd c134678a d13467bc d8a
+% end centres 13
+\end{center}
+For $T_{14}$ use the following closed balls.
+\begin{center}
+\small\ttfamily
+% begin centres 14
+134568abe 213568bce 24a 34678bcde 35a 415679ade 5126789de 7123689de\\
+84567acde 9123468ce a156789de b4568acde b79 c15 c24679ade d123689be
+% end centres 14
+\end{center}
+The maximum, over all triples, of the squared distance to a nearest centre
+is $10/7$ and $3/2$ respectively. This completes the proof of
+Theorem~\ref{th:lower}.
+
+\section{Reduction to finitely many families}\label{sec:roots}
+
+Let $Q$ be one of the two cubes and let $|\cdot|$ be the Euclidean norm. On $\{0,1\}^n$ the
+squared distance is the Hamming distance. Let $V\subseteq Q$ and $\diam^2V=k$. We extend $V$ to a
+subset of $Q$ with the same diameter that is maximal by inclusion. Balls that cover the larger set
+cover $V$, so we may assume that $V$ itself is maximal. Every point of $Q\setminus V$ is at squared
+distance more than $k$ from some point of $V$.
+
+For $v\in V$ put $\ecc(v)=\max_{w\in V}|v-w|^2$, and let $m$ be the least value of $\ecc$ on $V$.
+Every point $v\in V$ then has a \emph{partner} in $V$, that is, a point $w$ with $|v-w|^2\ge m$.
+
+\emph{Boolean cube.} By the triangle inequality for the Hamming distance
+$\lceil k/2\rceil\le m\le k$. An isometry of the cube takes a point of eccentricity $m$ to $0$ and
+a point of $V$ at squared distance $m$ from it to $t_m=1^m0^{n-m}$. Hence we may assume that
+\[
+  \{0,t_m\}\subseteq V\subseteq\{v\in\{0,1\}^n:\ |v|^2\le m,\ |v-t_m|^2\le k\}.
+\]
+
+\emph{Ternary cube.} Here $m\le k\le4m$. Among the points of eccentricity $m$ we choose one with
+the largest number $z$ of zero coordinates. A signed permutation of the coordinates takes it to
+$s_z=(0^z,(-1)^{n-z})$, so we may assume that
+\[
+  s_z\in V\subseteq\{v\in\{-1,0,1\}^n:\ |v-s_z|^2\le m\}.
+\]
+By the choice of $s_z$, every point of $V$ with more than $z$ zeros has eccentricity greater
+than $m$. For such points we therefore require $|v-w|^2\ge m+1$ in the definition of a partner.
+
+We call the pairs $(k,m)$ and the triples $(k,m,z)$ \emph{roots} and denote the set on the
+right-hand side by $A_0$. The Boolean cube has $24$, $29$, $35$ and $41$ roots for $n=8,9,10,11$,
+and the ternary cube has $774$, $1330$ and $2104$ roots for $n=5,6,7$.
+
+\section{Trees of covers}\label{sec:trees}
+
+Fix a root, the kind of balls and the number of balls $C=n+1$. All balls in this section have
+diameter $\sqrt k$.
+
+\paragraph{Families and configurations.} We choose a group $G$ of isometries of $Q$, a
+$G$-invariant family $\F$ of maximal sets of diameter $\sqrt k$ in which every point has a
+partner, and a starting configuration $X_0$ as follows.
+\begin{itemize}
+\item For the Boolean cube with $m=k$, $\F$ consists of all such sets, $G$ is the group of all isometries
+      of the cube, and $X_0=\{0,t_k\}$.
+\item For the Boolean cube with $m<k$, $\F$ consists of the sets that contain $0$ and satisfy $|v|^2\le m$ for all
+      their points $v$, $G$ is the group of coordinate permutations, and $X_0=\{t_m\}$.
+\item For the ternary cube, $\F$ consists of the sets with $s_z\in V\subseteq A_0$, $G$ is the
+      stabiliser of $s_z$ in the group of signed permutations, and $X_0=\varnothing$.
+\end{itemize}
+In each case every $V\in\F$ contains an image of $X_0$ under $G$.
+One can also fix the normalised points pointwise, taking their stabiliser
+as $G$, restricting $\F$ to sets containing those points and starting
+with $X_0=\varnothing$. A node $N$ of the tree is given
+by a set $X\supseteq X_0$ of chosen points and a finite list $\Early$ of sets, the \emph{earlier
+configurations}. It stands for the family
+\[
+  \Phi(N)=\{V\in\F:\ X\subseteq V,\ \text{and } gY\not\subseteq V \text{ for all }
+  Y\in\Early,\ g\in G\}.
+\]
+At the root $X=X_0$ and $\Early=\varnothing$. We say that $N$ is \emph{closed} if every
+$V\in\Phi(N)$ is covered by $C$ balls. If the root is closed, then $C$ balls cover every member
+of $\F$.
+
+\paragraph{Rules.} For every node we keep two sets $B\subseteq A$ such that $B\subseteq V\subseteq A$
+for all $V\in\Phi(N)$. At first $B$ consists of the points of $X$ and the fixed points of the
+normalisation, and $A=A_0$. If a required point is excluded at any
+step, the family is empty. The following rules are applied as long as they change something.
+\begin{itemize}
+\item[(R1)] A point of $A$ at squared distance more than $k$ from a point of $B$ leaves $A$.
+\item[(R2)] A point of $A$ that has no partner in $A$ leaves $A$. If it belongs to $B$, then
+            $\Phi(N)=\varnothing$.
+\item[(R3)] If some point of $Q\setminus A$ is at squared distance at most $k$ from all points of
+            $A$, then $\Phi(N)=\varnothing$, since no $V\subseteq A$ is maximal.
+\item[(R4)] A point of $A$ at squared distance at most $k$ from all points of $A$ joins $B$, since
+            $V$ is maximal.
+\item[(R5)] A point $x\in A$ leaves $A$ if, for some $X'\subseteq X$, the set $X'\cup\{x\}$ is
+            the image of a member of $\Early$ under $G$.
+\end{itemize}
+
+\paragraph{Branching.} If we find $C$ balls that cover $A$, the node is closed. Otherwise we take
+a set $H\subseteq A$ that meets every $V\in\Phi(N)$ not covered by $C$ balls. We use the following three choices.
+\begin{itemize}
+\item[(c)] $H$ consists of the points of $A$ left uncovered by a specified family of $C$ balls.
+\item[(e)] $H$ consists of the points of $A$ that can be partners of a given point of $B$.
+\item[(m)] $H$ consists of the points of $A$ at squared distance more than $k$ from a given point of
+           $Q\setminus A$. The maximality of $V$ implies that $V$ meets $H$.
+\end{itemize}
+We choose $r_1,\dots,r_q\in H$ such that for every $h\in H$ the set $X\cup\{h\}$ is the image of
+some $X\cup\{r_i\}$ under $G$. The children $N_1,\dots,N_q$ of $N$ are given by the sets
+$X_i=X\cup\{r_i\}$ and the lists $\Early_i=\Early\cup\{X_1,\dots,X_{i-1}\}$.
+
+\begin{lemma}\label{lem:tree}
+If all children of a node $N$ are closed, then $N$ is closed.
+\end{lemma}
+\begin{proof}
+Suppose that some $V\in\Phi(N)$ is not covered by $C$ balls. Then $V$ contains a point $h\in H$
+and hence an image of some $X_i$. Take the least such $i$ and an element $g\in G$ with
+$X_i\subseteq gV$. The set $gV$ belongs to $\F$ and, like $V$, contains no image of a member
+of $\Early$. By the choice of $i$ it contains no image of $X_1,\dots,X_{i-1}$. So
+$gV\in\Phi(N_i)$, and $C$ balls cover $gV$. Their images under $g^{-1}$ cover $V$, a contradiction.
+\end{proof}
+
+A finite tree in which every leaf has a cover of $A$ or an empty family $\Phi(N)$ therefore proves
+the statement for its root. The proof uses only the covers that were found. A failure to
+find a cover merely makes the tree larger. In the computation, images under $G$ are used only for
+configurations of bounded size. For larger $X$ the points of $H$ are merged only under the
+pointwise stabiliser of $X$, which is a special case of the construction above.
+
+\paragraph{Centres.}
+The tree certificates use the grid $\frac1{60}\Z^n$ for the Boolean
+cube and $\frac1{30}\Z^n$ for the ternary cube. For $c=a/60$, for
+instance, the open-ball test is the integer inequality
+$4\,|60v-a|^2<3600k$.
+
+The choice of grid matters already for the $28$ vectors of weight two
+in $\{0,1\}^8$ \cite{Gol12}. An open unit ball with half-integral centre
+can contain at most three of them. Every integral coordinate is forced,
+and at most three coordinates can be nonintegral, since each costs
+$1/4$ in squared distance. There are at most three ways to fill those
+coordinates at fixed weight. Hence at least ten such balls are needed.
+Six unrestricted balls suffice. For each $i\le5$ take a centre with
+coordinate $i$ equal to one and the others $1/7$. The pairs through $i$
+have squared distance $6/7$. The last three pairs are covered at their
+barycentre.
+
+\section{Open balls in dimension 10 at diameter \texorpdfstring{$\sqrt7$}{sqrt 7}}\label{sec:halves}
+
+For $\{0,1\}^{10}$ and open balls the trees of Section~\ref{sec:trees} close all roots with
+$k\ne7$. The roots $(7,6)$ and $(7,7)$ turned out to be too large. We treat all sets of diameter
+$\sqrt7$ at once by dividing them into two halves.
+
+Let $V\subseteq\{0,1\}^{10}$ have diameter $\sqrt7$, and let $E$ and $O$ be the sets of its points
+of even and of odd weight. Squared distances between points of the same parity are even, so the squared
+distances inside $E$ and inside $O$ are at most $6$. The balls still have diameter $\sqrt7$. We say
+that a family of balls \emph{nearly covers} a set if it leaves at most one point of the set
+uncovered. The computation proves four statements.
+
+\begin{proposition}\label{prop:halves}
+All balls below are open and have diameter $\sqrt7$, and all sets lie in $\{0,1\}^{10}$. There
+are $25$ special sets, each with points of one parity, and a set $M'$ of $31$ points of one parity
+together with points $o_1,\dots,o_5$ of the other parity such that the following holds.
+\begin{itemize}
+\item[(B)] Let $X$ be a set of points of one parity with squared distances at most $6$. Then five
+  balls nearly cover $X$, or an isometry takes $X$ into a special set.
+\item[(J)] Let $M$ be special, let $\diam^2V\le7$, and let all points of $V$ of the parity of $M$
+  lie in $M$. Then $11$ balls cover $V$, or five balls nearly cover $V\cap M$.
+\item[(A)] Let $X$ be a set of points of odd weight with squared distances at most $6$, and let the
+  largest weight of a point of $X$ be $7$. Then six balls cover $X\cup\{0\}$, or $X\cup\{0\}$ is
+  isometric to $M'\cup\{o_i\}$ for some $i$.
+\item[(W)] Let $\diam^2V\le7$, and suppose the points of $V$ of the parity of $M'$
+  form exactly $M'$. Then $11$ balls cover $V$.
+\end{itemize}
+\end{proposition}
+
+\begin{lemma}
+Proposition~\ref{prop:halves} implies that $11$ open balls of diameter $\sqrt7$ cover every
+$V\subseteq\{0,1\}^{10}$ of diameter $\sqrt7$.
+\end{lemma}
+\begin{proof}
+Since $7$ is odd, neither $E$ nor $O$ is empty. Suppose that five balls do not nearly cover one of them. By
+(B) we may assume that it lies in a special set $M$, and (J) gives $11$ balls. Otherwise there are
+$e\in E$ and $o\in O$ such that five balls cover $E\setminus\{e\}$ and five balls cover
+$O\setminus\{o\}$. The number $|e-o|^2$ is odd. If it is at most $5$, one more ball contains both
+$e$ and $o$, and $11$ balls cover $V$.
+
+Let $|e-o|^2=7$. The translation by $o$ modulo $2$ takes $o$ to $0$ and $E$ to a set $X$ as in (A).
+If six balls cover $E\cup\{o\}$, five more cover $O\setminus\{o\}$. Otherwise an isometry takes
+$E\cup\{o\}$ to some $M'\cup\{o_i\}$. In both sets exactly one point has a parity different from
+all the others, so the isometry takes $E$ to $M'$, and (W) gives $11$ balls.
+\end{proof}
+
+Statements (B) and (A) are proved by trees as in Section~\ref{sec:trees}. There are three roots
+for (B), given by the least eccentricity $2$, $4$ or $6$ of a point of $X$ in $X$. For (A) there
+are five. Four of them are given by the least weight $1$, $3$, $5$ or $7$ of a point of $X$ at squared distance
+$6$ from a point of $X$ of weight $7$, and in the fifth there is no such point.
+
+In (B) a counterexample must have at least two points outside any
+five balls. In a branch of kind (c) we may therefore omit from $H$ a
+set of points at pairwise squared distances greater than $6$. At most
+one of them could belong to the counterexample.
+
+\paragraph{Closing a subtree.}
+For (B) extend $X$ to a maximal set within its parity class. For (A)
+extend it within the odd points of weight at most seven and determine
+the root type after extending. For (J) use $M$ and all points of the other
+parity as the ambient set. In (W) all of $M'$ is required. The initial
+trees for (B) and (A) omit (R3) and (R4). In the subtrees, maximality
+is always relative to the indicated ambient set.
+
+For each possible point $x$ introduce a variable for membership in the
+putative counterexample. Require all chosen points, forbid incompatible
+pairs and exclude images of earlier configurations with at most three
+points outside the chosen set. For maximality, each ambient point is either
+present or has an incompatible point present at squared distance greater
+than seven. For each proposed cover require a point outside it, or two
+such points when testing near coverage. In (J) this last condition for
+a family of five balls concerns only points in $M$. In (W) the verifier
+accepts only families of eleven balls. Finally, when containment in a
+listed exceptional set is allowed, require a point outside that set.
+The resulting cases are closed by propositional refutations.
+
+For (A) one further check permits passage from maximal sets to arbitrary
+subsets. The trees leave five sets $M'\cup\{o_i\}$ up to isometry, with
+the same $31$-point parity class up to isometry. The fixed point $0$ maps
+to the unique point of the opposite parity. Any proper subset retaining
+that point lies in $(M'\setminus\{p\})\cup\{o_i\}$ for some $p\in M'$.
+The certificate includes a six-ball cover for each of these $5\cdot31$
+sets. This proves the asserted equality in the exceptional alternative of (A).
+
+\paragraph{The exceptional set.}
+Up to isometry, the ten coordinates of $M'$ are the unordered partitions
+of $[6]$ into two triples. Its points are $0$, the $15$ pairs and the
+$15$ perfect matchings of $[6]$. A pair has a one wherever its elements
+lie in the same part. A matching has a one wherever at least one of its
+pairs does. The exception in (A) is necessary even for closed balls.
+
+\begin{lemma}
+A closed ball of diameter $\sqrt7$ contains at most five points of $M'$.
+At this diameter the minimum number of balls covering $M'$ or any
+$M'\cup\{o_i\}$ is seven, for both open and closed balls.
+\end{lemma}
+\begin{proof}
+Write $d(x,y)=|x-y|^2$ and call two points far if $d(x,y)=6$.
+For three points $x_1,x_2,x_3$ in the ball with centroid $\bar x$,
+\[
+ \sum_{i<j} d(x_i,x_j)=3\sum_i d(x_i,\bar x)\le 9\cdot7/4<16,
+\]
+since replacing $\bar x$ by the ball centre can only increase the sum.
+
+Regard a pair and a matching as incident if the matching contains the pair.
+Counting partitions gives $d=4,6$ from $0$ to pairs and matchings,
+respectively. Between classes $d=2$ for incidence and $6$ otherwise.
+Within either class distinct points have at most one common neighbour
+in the incidence graph, with $d=4$ if they have one and $6$ otherwise.
+For matchings the distance formula
+follows by counting partitions that split every edge of both matchings.
+There are two if they share an edge and one otherwise.
+
+Suppose six points lie in the ball. Each is far from at most one selected
+point in each class, since two in the same class have $d\ge4$.
+Among five in one class we could thus choose three mutually at $d=4$.
+Such a triple consists of three disjoint pairs or three matchings sharing
+one pair. Indeed, three distinct matchings sharing different pairs two
+at a time would force those pairs to be disjoint and the matchings equal.
+In either case the three exhaust the neighbours of a single vertex.
+A fourth point at $d=4$ from two of them would have to share their
+unique common neighbour. It must therefore be far from at least two,
+a contradiction. Hence each class has at most four selected points.
+
+If $0$ is selected, there is at most one matching. It must then contain
+all four selected pairs, since a nonincident pair would give a sum
+$6+6+4=16$ with $0$ and the matching. Without $0$, a split of four and
+two is impossible since the two would each have at least three neighbours
+among the four. In a split of three and three, each selected pair belongs
+to at least two selected matchings. Any two pairs thus occur together
+and are disjoint. Only one matching can contain two of these three
+disjoint pairs, yet each selected matching must do so.
+
+Six balls therefore cover at most $30$ points of $M'$. Conversely, to
+any of the six-ball covers above add an open ball centred at the omitted
+point $p$.
+\end{proof}
+
+\section{The computation}\label{sec:computation}
+
+\paragraph{Search.} Covers are found by a local search that moves the centres on the grid, repairs
+covers inherited from other nodes and uses precomputed lists of large subsets of the cube that lie
+in one ball. The search is heuristic, and none of its negative answers is used. For every node that
+the rules alone do not close, the program records the kind of branching, the centres of the balls and
+the points $r_1,\dots,r_q$. These records form the certificate. Table~\ref{tab:trees} gives the sizes
+of the trees. Smaller dimensions were computed as well. Many roots of the ternary cube are empty by
+the rules, and some of these are not counted as nodes. The bound for closed balls in
+$\{-1,0,1\}^7$ follows from the one for open balls.
+
+\begin{table}[!htb]
+    \centering
+    \begin{tabular}{llrrr}
+    \toprule
+    Cube & Balls & $C$ & Roots & Nodes\\
+    \midrule
+    $\{0,1\}^{8}$  & open   & 9  & 24 & 59\\
+    $\{0,1\}^{8}$  & closed & 9  & 24 & 39\\
+    $\{0,1\}^{9}$  & open   & 10 & 29 & 111\,247\\
+    $\{0,1\}^{9}$  & closed & 10 & 29 & 85\\
+    $\{0,1\}^{10}$, $k\ne7$ & open & 11 & 31 & 17\,512\\
+    $\{0,1\}^{10}$, $k=7$, statements (B) and (A) & open & 5 and 6 & 8 & 17\,261\\
+    $\{0,1\}^{10}$ & closed & 11 & 35 & 588\\
+    $\{0,1\}^{11}$ & closed & 12 & 41 & 371\,453\\
+    \midrule
+    $\{-1,0,1\}^{5}$ & open   & 6 & 774  & 745\\
+    $\{-1,0,1\}^{5}$ & closed & 6 & 774  & 675\\
+    $\{-1,0,1\}^{6}$ & open   & 7 & 1330 & 1\,611\\
+    $\{-1,0,1\}^{6}$ & closed & 7 & 1330 & 1\,419\\
+    $\{-1,0,1\}^{7}$ & open   & 8 & 2104 & 272\,175\\
+    \bottomrule
+    \end{tabular}
+    \caption{The trees of covers.}
+    \label{tab:trees}
+\end{table}
+
+Almost all the work is in a few roots. The root $(7,7)$ of $\{0,1\}^{11}$
+alone accounts for $358\,326$ records and took $23$ minutes. The whole of $\{-1,0,1\}^7$ took $47$ minutes, and the diameter $\sqrt7$ in
+$\{0,1\}^{10}$ took $79$ minutes including unsuccessful attempts. All times are for seven threads on a
+laptop with an Apple M4 Pro processor.
+
+\paragraph{Verification.} The certificates are checked by separate programs in integer
+arithmetic. For each root the verifier rebuilds $A_0$ and $G$ from the definitions and goes
+through the tree. It applies the rules itself, checks every cover point by point and
+checks that the children account for all of $H$. For the statements of Section~\ref{sec:halves} a second program rebuilds
+the clauses from the covers. For each learned clause the verifier assumes the negation of all its
+literals and requires unit propagation to derive a contradiction from the
+previously accepted clauses. It checks the empty clause in the same way. The complete arguments on which the
+verifiers rely are written at the beginning of their source files. All certificates for
+Table~\ref{tab:trees} have passed these checks. Thus the root reduction, Lemma~\ref{lem:tree} and
+Proposition~\ref{prop:halves} prove Theorem~\ref{th:upper}.
+
+\paragraph{Tests.} In small cases the least number of balls that suffices for all sets of
+diameter $\sqrt k$ was also found by a complete enumeration of the maximal sets. The enumeration covered
+$\{0,1\}^n$ for $n=3,4,5$ and all $k$, $\{0,1\}^6$ for $k=2,3$, and $\{-1,0,1\}^n$ for $n=2,3$ and
+all $k$. The trees gave the same number for all $28$ pairs $(n,k)$ and both kinds of balls.
+For small $n$ a second verifier follows the definitions literally, without any shortcuts. It gave
+the same verdict as the first one on all tested certificates and on more than $1600$ copies of them
+damaged at random.
+
+\section{Open questions}
+
+For the Boolean cube the first dimension with a counterexample lies in
+$[11,13]$ for open balls and in $[12,15]$ for closed balls.
+In particular, $\gbar(T_{14})=15$ would meet the bound $n+1$ exactly,
+whereas $\gbar(T_{14})=16$ would disprove it in dimension $14$.
+The supplementary note \texttt{triples/fifteen.md} rules out covers by
+fifteen templates of type $A$, or by fourteen of type $A$ and one of
+type $B$. Other compositions are undecided here. The value of $g(T_{13})$
+is likewise either $15$ or $16$.
+
+Explicit centres in the supplement cover $T_{11}$ and $T_{12}$ by
+$10$ and $13$ open balls respectively, and $T_{12}$ and $T_{13}$ by
+$10$ and $13$ closed balls. Thus a counterexample in any of these cases
+would require a different set.
+
+For the ternary cube the unresolved ranges here are $8\le n\le12$ for
+open balls and $8\le n\le14$ for closed balls. In dimension eight the
+certificates for nine closed balls settle $3098$ of the $3132$ roots.
+All $34$ remaining roots have $10\le k\le19$. Thus every
+$V\subseteq\{-1,0,1\}^8$ with $0<\diam^2 V<10$ or $\diam^2 V>19$ satisfies
+$\gbar(V)\le9$.
+
+It would also be of interest to determine the first dimension from which
+each equality in Theorem~\ref{th:exact} holds without exception, and to
+find the leading term for layers of other fixed weights.
+
+\section*{Data and verification}
+
+In \texttt{grunbaum/}, \texttt{python3 -I triples/check\_v2.py} verifies the
+witnesses, templates, profiles and printed centres using the Python standard
+library. The full archive includes the parity certificate for diameter
+$\sqrt7$ in $\{0,1\}^{10}$, which is omitted from the
+\href{https://github.com/igorbat/BorsukResearch}{BorsukResearch repository}
+because of its size. With this certificate, \texttt{./check\_v2.sh 6}
+checks the computations for all three theorems. The file
+\texttt{grunbaum/README.md} explains
+how to regenerate it and how to check the separate partial result for
+the ternary cube in dimension eight.
+
+\section*{AI attribution}
+
+OpenAI's Codex (GPT-6) assisted with the exact covering formula, the
+boundary cases, the proof for $M'$, the verification programs for triples
+and the certificate checks. Claude (Anthropic), used through Claude Code,
+assisted with the literature search, the cover trees, the parity argument
+and the search and verification programs for the two cubes. Both systems
+assisted with drafting and editing the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Gru63}
+Gr\"unbaum, B. (1963). Borsuk's problem and related questions. In Convexity, Proceedings of
+Symposia in Pure Mathematics, vol.~7 (pp. 271--284). American Mathematical Society, Providence, RI.
+
+\bibitem{Dan65}
+Danzer, L. (1965). On the $k$-th diameter in $E^d$ and a problem of Gr\"unbaum. In Proceedings of
+the Colloquium on Convexity (p. 41). Copenhagen.
+
+\bibitem{BL91}
+Bourgain, J., Lindenstrauss, J. (1991). On covering a set in $\R^N$ by balls of the same diameter.
+In Geometric Aspects of Functional Analysis (1989--90), Lecture Notes in Mathematics, vol.~1469
+(pp. 138--144). Springer, Berlin.
+
+\bibitem{ABP25}
+Arman, A., Bondarenko, A., Prymak, A. (2025). Convex bodies of constant width with exponential
+illumination number. Discrete and Computational Geometry, 74, 196--202.
+
+\bibitem{ABPR26}
+Arman, A., Bondarenko, A., Prymak, A., Radchenko, D. (2026). On Gr\"unbaum's problem for symmetric
+configurations. arXiv preprint arXiv:2607.22032.
+
+\bibitem{ABPR5}
+Arman, A., Bondarenko, A., Prymak, A., Radchenko, D. (2026). A diameter-one set in $\R^5$ that
+cannot be covered by six diameter-one balls. arXiv preprint arXiv:2611.08198.
+
+\bibitem{Rai05}
+Raigorodskii, A. M. (2005). The Borsuk and Gr\"unbaum problems for lattice polytopes. Izvestiya
+RAN, Seriya Matematicheskaya, 69(3), 81--108 (in Russian).
+
+\bibitem{Gol12}
+Goldstein, V. B. (2012). On the problems of Borsuk and Gr\"unbaum for $(0,1)$- and
+$(-1,0,1)$-polytopes in low-dimensional spaces. Candidate of Sciences dissertation, Moscow
+Institute of Physics and Technology (in Russian).
+
+\bibitem{Bol76}
+Bollob\'as, B. (1976). On complete subgraphs of different orders.
+Mathematical Proceedings of the Cambridge Philosophical Society, 79(1), 19--24.
+
+\bibitem{BV25}
+Batmanov, I., Voronov, V. (2025). The Borsuk problem for subsets of the vertices of the Boolean
+cube in dimensions 10 and 11. arXiv preprint arXiv:2504.01233.
+
+\bibitem{Bat26}
+Batmanov, I. (2026). The Borsuk problem for subsets of the vertices of the $\{-1,0,1\}$-cube in
+dimensions 7 and 8. arXiv preprint arXiv:2612.29020.
+
+\end{thebibliography}
+
+\end{document}
